@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.APP_VERSION='20261226194148';(function(){var busy=false;function check(){if(busy||document.visibilityState!=='visible')return;if(window.WOHNUNG&&window.WOHNUNG.vr&&window.WOHNUNG.vr.state&&window.WOHNUNG.vr.state.on)return;busy=true;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=false;if(j&&j.v&&j.v!==window.APP_VERSION&&new URLSearchParams(location.search).get('v')!==j.v){location.replace(location.pathname+'?v='+j.v)}}).catch(function(){busy=false})}document.addEventListener('visibilitychange',check);window.addEventListener('pageshow',check);window.addEventListener('focus',check);setTimeout(check,1500)})();</script>
+<script>window.APP_VERSION='20261226195220';(function(){var busy=false;function check(){if(busy||document.visibilityState!=='visible')return;if(window.WOHNUNG&&window.WOHNUNG.vr&&window.WOHNUNG.vr.state&&window.WOHNUNG.vr.state.on)return;busy=true;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=false;if(j&&j.v&&j.v!==window.APP_VERSION&&new URLSearchParams(location.search).get('v')!==j.v){location.replace(location.pathname+'?v='+j.v)}}).catch(function(){busy=false})}document.addEventListener('visibilitychange',check);window.addEventListener('pageshow',check);window.addEventListener('focus',check);setTimeout(check,1500)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wohnung 3D</title>
 <link rel="icon" href="data:,">
@@ -2316,8 +2316,8 @@ function eDose(p) {
   const g = new THREE.Group(), K = 1.3, gang = 0.071 * K, cat = eCat(p);
   const n = p.typ === 'steckdose' ? p.anzahl : p.typ === 'schalter' && eTasten(p).length > 2 ? eTasten(p).length : 1;
   const big = p.typ === 'sprechstelle', w = 0.08 * K + gang * (n - 1), h = big ? 0.17 * K : 0.08 * K;
-  addM(g, boxGeo(w + 0.014, h + 0.014, 0.006), emat(ECOL[cat]), 0, -h / 2 - 0.007, 0.003, { cast: false });
-  addM(g, boxGeo(w, h, 0.012), emat('#F4F4F1'), 0, -h / 2, 0.009, { cast: false });
+  addM(g, boxGeo(w + 0.014, h + 0.014, 0.006), emat(ECOL[cat]), 0, 0, 0.003, { cast: false });
+  addM(g, boxGeo(w, h, 0.012), emat('#F4F4F1'), 0, 0, 0.009, { cast: false });
   for (let i = 0; i < n; i++) {
     const cx = -w / 2 + 0.04 * K + i * gang;
     if (p.typ === 'steckdose') {
@@ -2325,22 +2325,21 @@ function eDose(p) {
       for (const s of [-1, 1]) { const o = new THREE.Mesh(new THREE.CylinderGeometry(0.0035 * K, 0.0035 * K, 0.003, 10), emat('#2A2E32')); o.rotation.x = Math.PI / 2; o.position.set(cx + s * 0.01 * K, 0, 0.018); g.add(o); }
     } else if (p.typ === 'schalter' || p.typ === 'jalousie') {
       const k = p.typ === 'jalousie' ? 2 : Math.min(2, Math.max(1, eTasten(p).length)), kw = 0.05 * K / (n > 1 ? 1 : k);
-      for (let j = 0; j < (n > 1 ? 1 : k); j++) { const off = (n > 1 ? 0 : (j - (k - 1) / 2) * (kw + 0.002)); addM(g, boxGeo(kw, 0.05 * K, 0.006), emat(p.typ === 'jalousie' ? '#E2E4E2' : '#FFFFFF'), cx + off, -0.025 * K, 0.017, { cast: false }); }
-    } else if (p.typ === 'thermostat') addM(g, boxGeo(0.034 * K, 0.018 * K, 0.003), emat('#2A2E32', { emissive: '#1d3b52', emissiveIntensity: 0.6 }), cx, -0.009 * K + 0.006, 0.016, { cast: false });
+      for (let j = 0; j < (n > 1 ? 1 : k); j++) { const off = (n > 1 ? 0 : (j - (k - 1) / 2) * (kw + 0.002)); addM(g, boxGeo(kw, 0.05 * K, 0.006), emat(p.typ === 'jalousie' ? '#E2E4E2' : '#FFFFFF'), cx + off, 0, 0.017, { cast: false }); }
+    } else if (p.typ === 'thermostat') addM(g, boxGeo(0.034 * K, 0.018 * K, 0.003), emat('#2A2E32', { emissive: '#1d3b52', emissiveIntensity: 0.6 }), cx, 0.006, 0.016, { cast: false });
     else if (p.typ === 'bwm') { const d = new THREE.Mesh(new THREE.SphereGeometry(0.022 * K, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), emat('#FFFFFF', { roughness: 0.2 })); d.rotation.x = Math.PI / 2; d.position.set(cx, 0, 0.015); g.add(d); }
-    else if (p.typ === 'daten') for (const s of [-1, 1]) addM(g, boxGeo(0.016 * K, 0.014 * K, 0.003), emat('#2A2E32'), cx + s * 0.013 * K, -0.007 * K, 0.016, { cast: false });
-    else if (p.typ === 'herd') addM(g, boxGeo(0.04 * K, 0.04 * K, 0.003), emat('#2A2E32'), cx, -0.02 * K, 0.016, { cast: false });
+    else if (p.typ === 'daten') for (const s of [-1, 1]) addM(g, boxGeo(0.016 * K, 0.014 * K, 0.003), emat('#2A2E32'), cx + s * 0.013 * K, 0, 0.016, { cast: false });
+    else if (p.typ === 'herd') addM(g, boxGeo(0.04 * K, 0.04 * K, 0.003), emat('#2A2E32'), cx, 0, 0.016, { cast: false });
     else if (p.typ === 'sprechstelle') { addM(g, boxGeo(0.05 * K, 0.06 * K, 0.003), emat('#2A2E32'), 0, 0.02 * K, 0.016, { cast: false }); }
   }
-  // Mitte der Dose = angegebene Höhe
-  g.children.forEach(c => { c.position.y += h / 2; });
+  // Mitte der Dose = angegebene Höhe (Platte und Einsatz konzentrisch, Ursprung = Dosenmitte)
   return g;
 }
 function eRauchmelder() { const g = new THREE.Group(); const d = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.06, 0.035, 28), emat('#FAFAF8')); d.rotation.x = Math.PI / 2; d.position.z = 0.018; g.add(d); const l = new THREE.Mesh(new THREE.SphereGeometry(0.006, 8, 6), emat('#C8382E', { emissive: '#C8382E', emissiveIntensity: 1 })); l.position.set(0.025, 0, 0.037); g.add(l); return g; }
 function eLicht(l) {
   const g = new THREE.Group(), gm = l.geraet ? emat('#8A8F93') : emat('#FFF1C2', { emissive: '#F5C542', emissiveIntensity: 0.9 });
   if (l.typ === 'decke') { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.012, 28), emat('#FFFFFF')); d.rotation.x = Math.PI / 2; d.position.z = 0.006; g.add(d); const b = new THREE.Mesh(new THREE.SphereGeometry(0.05, 20, 12), gm); b.position.z = 0.05; g.add(b); }
-  else { addM(g, boxGeo(0.1, 0.1, 0.012), emat(ECOL.licht), 0, -0.05, 0.006, { cast: false }); const b = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 10), gm); b.position.z = 0.03; g.add(b); }
+  else { addM(g, boxGeo(0.1, 0.1, 0.012), emat(ECOL.licht), 0, 0, 0.006, { cast: false }); const b = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 10), gm); b.position.z = 0.03; g.add(b); }
   return g;
 }
 function buildElektro() {
