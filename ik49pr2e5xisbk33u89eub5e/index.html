@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>window.APP_VERSION='20261227081243';(function(){var busy=false;function check(){if(busy||document.visibilityState!=='visible')return;if(window.WOHNUNG&&window.WOHNUNG.vr&&window.WOHNUNG.vr.state&&window.WOHNUNG.vr.state.on)return;busy=true;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=false;if(j&&j.v&&j.v!==window.APP_VERSION&&new URLSearchParams(location.search).get('v')!==j.v){location.replace(location.pathname+'?v='+j.v)}}).catch(function(){busy=false})}document.addEventListener('visibilitychange',check);window.addEventListener('pageshow',check);window.addEventListener('focus',check);setTimeout(check,1500)})();</script>
+<script>window.APP_VERSION='20261227081506';(function(){var busy=false;function check(){if(busy||document.visibilityState!=='visible')return;if(window.WOHNUNG&&window.WOHNUNG.vr&&window.WOHNUNG.vr.state&&window.WOHNUNG.vr.state.on)return;busy=true;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=false;if(j&&j.v&&j.v!==window.APP_VERSION&&new URLSearchParams(location.search).get('v')!==j.v){location.replace(location.pathname+'?v='+j.v)}}).catch(function(){busy=false})}document.addEventListener('visibilitychange',check);window.addEventListener('pageshow',check);window.addEventListener('focus',check);setTimeout(check,1500)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wohnung 3D</title>
 <link rel="icon" href="data:,">
@@ -190,11 +190,10 @@ body.vr-b #app { grid-template-columns: 1fr !important; grid-template-rows: 1fr 
     <section class="sec" id="secElek"><h2>Elektro</h2>
       <label class="row" for="tElek"><span>Steckdosen, Schalter, Lichter</span><input type="checkbox" id="tElek"></label>
       <label class="row" for="tWege"><span>Schaltwege <small>(welcher Schalter welches Licht)</small></span><input type="checkbox" id="tWege"></label>
-      <label class="row" for="tAend"><span>Änderungen hervorheben <small>(auch neue Wände)</small></span><input type="checkbox" id="tAend"></label>
       <label class="row" for="tEHoehe"><span>Höhen anzeigen</span><input type="checkbox" id="tEHoehe"></label>
-      <div class="elegend"><span><i style="background:#C8382E"></i>Steckdose</span><span><i style="background:#1F5FBF"></i>Schalter</span><span><i style="background:#E0A100"></i>Licht</span><span><i style="background:#5C656C"></i>Sonstiges</span><span><i style="background:#E8590C"></i>Änderung</span></div>
-      <p class="note">Schalter antippen: Bögen zeigen, welche Lichter er schaltet. Licht antippen: zeigt seine Schalter. Höhen laut Änderungsliste bzw. Legende des Elektroplans, Lage aus dem Plan (etwa ±10 cm).</p>
-      <details id="eList"><summary>Änderungsliste Elektro und Mauern</summary><div id="eListIn"></div></details>
+      <div class="elegend"><span><i style="background:#C8382E"></i>Steckdose</span><span><i style="background:#1F5FBF"></i>Schalter</span><span><i style="background:#E0A100"></i>Licht</span><span><i style="background:#5C656C"></i>Sonstiges</span></div>
+      <p class="note">Schalter antippen: Bögen zeigen, welche Lichter er schaltet. Licht antippen: zeigt seine Schalter. Höhen laut Word bzw. Legende des Elektroplans, Lage aus dem Plan (etwa ±10 cm).</p>
+      <details id="eList" hidden><summary>Änderungsliste Elektro und Mauern</summary><div id="eListIn"></div></details>
     </section>
     <section class="sec"><h2>Öffnen und bewegen</h2>
       <label class="row" for="tDoors" title="Badtür, Tür Extrazimmer, Tür Schlafzimmer, Schiebetür Abstellraum"><span>Zimmertüren offen</span><input type="checkbox" id="tDoors" checked></label>
@@ -2313,7 +2312,8 @@ G.elekTxt = new THREE.Group(); G.elekTxt.visible = false; G.elek.add(G.elekTxt);
 G.elekPins = new THREE.Group(); G.elek.add(G.elekPins);
 G.elekMauer = new THREE.Group(); G.elekMauer.visible = false; scene.add(G.elekMauer);
 const ECOL = { steckdose: '#C8382E', schalter: '#1F5FBF', sonst: '#5C656C', licht: '#E0A100', aend: '#E8590C' };
-const KEYCOL = ['#1F5FBF', '#E8590C', '#2F9E44'];
+// Nur aktueller Stand, keine Änderungen: Schaltwege in Blautönen je Taste (Schalter = blau)
+const KEYCOL = ['#1F5FBF', '#6CB2F7', '#0E2F66'];
 const eCat = p => p.typ === 'steckdose' || p.typ === 'herd' ? 'steckdose' : ['schalter', 'bwm', 'jalousie'].includes(p.typ) ? 'schalter' : 'sonst';
 const _em = {};
 const emat = (c, o = {}) => { const k = c + JSON.stringify(o); return _em[k] || (_em[k] = new THREE.MeshStandardMaterial({ color: c, roughness: 0.45, ...o })); };
@@ -2429,7 +2429,6 @@ function eInfo(id) {
   let h = `<button type="button" class="x" aria-label="Schließen">×</button><b>${esc(o.name)}</b><div class="m">${esc(roomName(p ? p.raum : roomAt(o.x, o.z)?.id || ''))} · Höhe ${fmt(o.y)} m${p && p.anzahl > 1 ? ` · ${p.anzahl}-fach` : ''}</div>`;
   if (p && eTasten(p).length) h += '<ul>' + eTasten(p).map((k, i) => `<li><i style="background:${eTasten(p).length > 1 ? KEYCOL[i % 3] : KEYCOL[0]}"></i>${k.taste ? esc(k.taste) + ': ' : 'schaltet '}${k.lichter.map(x => esc(EL.lichter.find(q => q.id === x)?.name || x)).join(', ')}</li>`).join('') + '</ul>';
   if (l) { const sws = EL.punkte.filter(q => eTasten(q).some(k => k.lichter.includes(l.id))); h += sws.length ? '<ul>' + sws.map(q => `<li><i style="background:${KEYCOL[0]}"></i>geschaltet von: ${esc(q.name)} (${esc(roomName(q.raum))})</li>`).join('') + '</ul>' : '<div class="m">Kein Schalter zugeordnet.</div>'; }
-  h += `<div class="s ${a ? 'chg' : ''}">${a ? `Änderung Nr. ${esc(a.nr)}${a.neu ? ' · neu seit der letzten Fassung' : ''}` : 'unverändert wie im Originalplan'}</div>`;
   if (o.hinweis) h += `<div class="q">${esc(o.hinweis)}</div>`;
   if (p?.quelle) h += `<div class="src">Quelle: ${esc(p.quelle)}</div>`;
   box.innerHTML = h; box.hidden = false; box.querySelector('.x').onclick = () => eSelect(null);
@@ -2509,7 +2508,6 @@ const CHECKS = [
   // Runde 15: Elektro – Schaltwege, Änderungen und Höhen schalten die Elektro-Ebene mit ein
   { id: 'tElek', key: 'elek', on: true, off: false, fn: () => { if (!state.elek) { state.wege = state.ehoehe = false; eSel = null; } applyElektro(); } },
   { id: 'tWege', key: 'wege', on: true, off: false, fn: () => { if (state.wege) state.elek = true; applyElektro(); } },
-  { id: 'tAend', key: 'aend', on: true, off: false, fn: () => { if (state.aend) state.elek = true; applyElektro(); } },
   { id: 'tEHoehe', key: 'ehoehe', on: true, off: false, fn: () => { if (state.ehoehe) state.elek = true; applyElektro(); } },
 ];
 // Häkchen und Auswahl-Knöpfe aus dem Zustand nachziehen (nach Kopplung, Ansichtswechsel, Zurücksetzen)
