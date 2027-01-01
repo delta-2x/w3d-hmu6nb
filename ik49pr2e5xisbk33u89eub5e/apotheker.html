@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="m3d" content="apotheker">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="3D-Modelle">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style id="m3d-css">
+.m3d-back { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px 0 8px; border: 1px solid var(--line, #C5CBD1); border-radius: 8px; color: inherit; text-decoration: none; font: 500 13px 'IBM Plex Sans', system-ui, sans-serif; white-space: nowrap; background: transparent; }
+.m3d-back:hover { border-color: #8A949E; }
+.m3d-back svg { width: 16px; height: 16px; }
+.head .m3d-back { margin-bottom: 10px; }
+@media (max-width: 760px) { .head .m3d-back { display: none; } }
+</style>
+<script src="app.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apothekerschrank</title>
+<meta name="claude:search" content="Apothekerschrank 3D Modell weiß Innenladen Vorratsschrank Fachböden Maße">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root { --ink: #1E2A36; --mut: #5B6773; --line: #D9DDE1; --bg: #F4F3F0; --acc: #1F5FBF; --warn: #9A5B00; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 14px/1.4 'IBM Plex Sans', system-ui, sans-serif; }
+body { display: flex; flex-direction: column; overflow: hidden; }
+header { padding: 10px 16px 8px; padding-top: max(10px, env(safe-area-inset-top)); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; border-bottom: 1px solid var(--line); background: #fff; }
+h1 { font-size: 16px; font-weight: 600; margin: 0; }
+h1 small { display: block; font-weight: 400; font-size: 12px; color: var(--mut); }
+.bars { display: flex; flex-direction: column; gap: 6px; margin-left: auto; align-items: flex-end; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+.bar .sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
+button { font: 500 13px 'IBM Plex Sans', sans-serif; color: var(--ink); background: #fff; border: 1px solid #C5CBD1; border-radius: 8px; padding: 0 12px; min-height: 40px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+button:hover { border-color: #8A949E; }
+button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.seg { display: inline-flex; }
+.seg button { border-radius: 0; margin-left: -1px; }
+.seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+.seg button:last-child { border-radius: 0 8px 8px 0; }
+#stage { position: relative; flex: 1; min-height: 0; }
+#stage canvas { display: block; touch-action: none; }
+#labels { position: absolute; inset: 0; pointer-events: none; }
+.dim { font: 500 11.5px 'IBM Plex Mono', monospace; color: var(--ink); background: rgba(255,255,255,.9); border: 1px solid #C9CFD5; border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+.dim.l { color: #fff; background: #3D6B4F; border-color: #3D6B4F; }
+.dim.t { color: #fff; background: var(--ink); border-color: var(--ink); }
+.dim.tag { font: 500 12px 'IBM Plex Sans', sans-serif; color: #4A3200; background: #FFF4DC; border-color: #D9A54A; white-space: normal; max-width: 220px; }
+#info { position: absolute; left: 12px; bottom: 12px; bottom: max(12px, env(safe-area-inset-bottom)); max-width: 360px; max-height: calc(100% - 24px); overflow: auto; background: rgba(255,255,255,.96); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+#info summary { cursor: pointer; font-weight: 600; min-height: 24px; }
+#info p { margin: 6px 0 0; }
+#info ul { margin: 6px 0 0; padding-left: 16px; }
+#info li { margin: 2px 0; }
+#info .w { color: var(--warn); margin-top: 6px; }
+#hint { position: absolute; right: 12px; bottom: 12px; bottom: max(12px, env(safe-area-inset-bottom)); font-size: 12px; color: var(--mut); background: rgba(255,255,255,.85); padding: 3px 8px; border-radius: 6px; }
+@media (max-width: 700px) {
+  header { padding: 8px 10px; }
+  .bars { margin-left: 0; width: 100%; align-items: stretch; }
+  .bar { justify-content: flex-start; }
+  .bar .sep { display: none; }
+  .seg button { padding: 0 8px; }
+  button { padding: 0 9px; }
+  #info { left: 8px; right: 8px; max-width: none; max-height: 55%; }
+  #info:not([open]) { right: auto; }
+  #hint { display: none; }
+  .dim { font-size: 10px; padding: 1px 3px; }
+  .dim.tag { font-size: 10.5px; max-width: 140px; }
+}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body>
+<header>
+  <a class="m3d-back" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Alle Modelle</a>
+  <h1>Apothekerschrank<small>weiß · Tür Anschlag rechts · 7 Innenladen + 3 Fachböden · Stand 26.12.2026</small></h1>
+  <div class="bars">
+    <div class="bar">
+      <button id="b-door" aria-pressed="false">Tür öffnen</button>
+      <button id="b-all" aria-pressed="false">Alle Laden</button>
+      <button id="b-fill" aria-pressed="false">Vorräte</button>
+      <button id="b-dims" aria-pressed="false">Maße</button>
+      <button id="b-tags" aria-pressed="false">Teile benennen</button>
+    </div>
+    <div class="bar">
+      <span class="seg" role="group" aria-label="Ansicht">
+        <button data-view="front" aria-pressed="false">Vorne</button>
+        <button data-view="oblique" aria-pressed="true">Schräg</button>
+        <button data-view="side" aria-pressed="false">Seite</button>
+        <button data-view="laden" aria-pressed="false">Laden</button>
+        <button data-view="faecher" aria-pressed="false">Fächer</button>
+      </span>
+    </div>
+  </div>
+</header>
+<div id="stage">
+  <div id="labels"></div>
+  <details id="info">
+    <summary>Maße &amp; Annahmen</summary>
+    <p id="info-p"></p>
+    <ul id="facts"></ul>
+    <div class="w" id="warn"></div>
+  </details>
+  <div id="hint">Lade antippen = herausziehen · Ziehen = drehen · Mausrad = zoomen</div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+// ------------------------------------------------------------ Maße – Quelle: Vorgabe (Rest = Annahme, siehe Info)
+const CFG = {
+  raum: 2.52, blende: 0.07,          // 
+  breite: 0.40, breiteInnen: 0.36,   // → Seiten je 20 mm
+  tiefe: 0.58,                        // außen mit Tür
+  ladeTiefe: 0.50,                    // auch Fachböden
+  ersteLade: 0.14,                    // Fußboden → Oberkante Ladenboden
+  // [Zargenhöhe ca., lichte Höhe zum Hineinstellen], von unten
+  laden: [[0.20, 0.30], [0.20, 0.25], [0.10, 0.13], [0.10, 0.13], [0.10, 0.15], [0.20, 0.30], [0.20, 0.23]],
+  faecher: 3,                         // auf Pins verstellbar
+  platte: 0.020, rueck: 0.008, tuer: 0.019, sockel: 0.080, sockelZurueck: 0.04, ladeBoden: 0.016, zarge: 0.016, distanz: 0.013, fach: 0.019
+};
+const T = CFG.platte, W = CFG.breite, Wi = CFG.breiteInnen, TOP = CFG.raum - CFG.blende;
+const DK = CFG.tiefe - CFG.tuer, Y_IN = CFG.sockel + T, Y_TOP_IN = TOP - T;
+const ZF = DK - 0.006, ZB = ZF - CFG.ladeTiefe;            // Laden/Fachböden: vorne knapp hinter der Tür
+const LW = Wi - 2 * CFG.distanz, LWI = LW - 2 * CFG.zarge; // Lade außen / innen
+// Ladenböden: Oberkante; nächste Lade beginnt direkt über der lichten Höhe
+const LB = []; { let y = CFG.ersteLade; for (const [, c] of CFG.laden) { LB.push(y); y += c + CFG.ladeBoden; } }
+const Y_F1 = LB[6] + CFG.laden[6][1];                       // Unterkante 1. Fachboden
+const gapF = (Y_TOP_IN - Y_F1 - CFG.faecher * CFG.fach) / CFG.faecher;
+const FB = [...Array(CFG.faecher)].map((_, i) => Y_F1 + i * (CFG.fach + gapF));
+const cm = v => (Math.round(v * 1000) / 10).toLocaleString('de-AT', { maximumFractionDigits: 1 });
+
+// ------------------------------------------------------------ Szene (zeichnet nur bei Bewegung – schont den Akku)
+const stage = document.getElementById('stage');
+const small = innerWidth < 700;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+const labelR = new CSS2DRenderer({ element: document.getElementById('labels') });
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#F4F3F0');
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.8;
+const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 50);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.1; controls.screenSpacePanning = true;
+controls.minDistance = 0.15; controls.maxDistance = 8; controls.maxPolarAngle = Math.PI * 0.62;
+
+const std = o => new THREE.MeshStandardMaterial(o);
+const M = {
+  white: std({ color: '#F6F6F3', roughness: 0.45 }),
+  white2: std({ color: '#EDEDEA', roughness: 0.55 }),
+  inner: std({ color: '#E4E4E0', roughness: 0.6 }),
+  steel: std({ color: '#B9BEC2', roughness: 0.3, metalness: 0.9 }),
+  dark: std({ color: '#3A3F44', roughness: 0.6 }),
+  wall: std({ color: '#E7E3DC', roughness: 0.95 }),
+  ceil: std({ color: '#F2F0EC', roughness: 0.95 }),
+  floor: std({ color: '#C9AD86', roughness: 0.75 }),
+  glass: std({ color: '#E6EFF1', roughness: 0.06, transparent: true, opacity: 0.28, depthWrite: false })
+};
+const edgeMat = new THREE.LineBasicMaterial({ color: '#B4BBC1' });
+const soft = (() => { const c = {}; return col => c[col] || (c[col] = std({ color: col, roughness: 0.85 })); })();
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const G = () => new THREE.Group();
+// Quader: x/z = Mitte, y0 = Unterkante
+function B(p, w, h, d, mat, x, y0, z, edge = false) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y0 + h / 2, z); m.castShadow = m.receiveShadow = true; p.add(m);
+  if (edge) m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), edgeMat));
+  return m;
+}
+const RB = (p, w, h, d, r, mat, x, y0, z) => { const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2 - 1e-4, h / 2 - 1e-4, d / 2 - 1e-4)), mat); m.position.set(x, y0 + h / 2, z); m.castShadow = true; p.add(m); return m; };
+function cyl(p, r, h, mat, x, y0, z, seg = 24, r2 = r) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r2, h, seg), mat); m.position.set(x, y0 + h / 2, z); m.castShadow = true; p.add(m); return m; }
+
+// ------------------------------------------------------------ Raum: Wand z = 0, Boden y = 0, Decke y = 2,52
+const room = G(); scene.add(room);
+{ const w = new THREE.Mesh(new THREE.PlaneGeometry(4, CFG.raum), M.wall); w.position.set(0, CFG.raum / 2, 0); w.receiveShadow = true; room.add(w);
+  const f = new THREE.Mesh(new THREE.PlaneGeometry(4, 3), M.floor); f.rotation.x = -Math.PI / 2; f.position.set(0, 0, 1.5); f.receiveShadow = true; room.add(f);
+  const c = new THREE.Mesh(new THREE.PlaneGeometry(4, 3), M.ceil); c.rotation.x = Math.PI / 2; c.position.set(0, CFG.raum, 1.5); room.add(c); }
+
+// ------------------------------------------------------------ Korpus
+const cab = G(); scene.add(cab);
+const hits = [];                                                    // antippbare Teile
+B(cab, W, CFG.sockel, DK - CFG.sockelZurueck - 0.01, M.white2, 0, 0, 0.01 + (DK - CFG.sockelZurueck - 0.01) / 2, true);        // Sockel, vorne 4 cm zurück
+for (const s of [-1, 1]) B(cab, T, TOP - CFG.sockel, DK, M.white, s * (W / 2 - T / 2), CFG.sockel, DK / 2, true);             // Seiten
+B(cab, Wi, T, DK - CFG.rueck, M.white, 0, CFG.sockel, CFG.rueck + (DK - CFG.rueck) / 2, true);                                  // Boden
+B(cab, Wi, T, DK - CFG.rueck, M.white, 0, Y_TOP_IN, CFG.rueck + (DK - CFG.rueck) / 2, true);                                    // Deckel
+B(cab, Wi, TOP - CFG.sockel - 2 * T, CFG.rueck, M.inner, 0, Y_IN, CFG.rueck / 2);                                              // Rückwand
+B(cab, W, CFG.blende - 0.003, CFG.tuer, M.white, 0, TOP + 0.003, DK + CFG.tuer / 2, true);                                      // Blende bis zur Decke
+
+// Lochreihen (32 mm) und Pins für die Fachböden
+const holeMat = std({ color: '#9AA0A5', roughness: 0.7 });
+for (const s of [-1, 1]) for (const z of [ZB + 0.037, ZF - 0.037]) for (let y = Y_F1 - 0.064; y < Y_TOP_IN - 0.04; y += 0.032) {
+  const h = new THREE.Mesh(new THREE.CircleGeometry(0.0025, 10), holeMat); h.position.set(s * (Wi / 2 - 0.0005), y, z); h.rotation.y = -s * Math.PI / 2; cab.add(h);
+}
+FB.forEach(y => { B(cab, Wi - 0.002, CFG.fach, CFG.ladeTiefe, M.white, 0, y, (ZB + ZF) / 2, true);
+  for (const s of [-1, 1]) for (const z of [ZB + 0.037, ZF - 0.037]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.012, 10), M.steel); p.rotation.z = Math.PI / 2; p.position.set(s * (Wi / 2 - 0.006), y - 0.003, z); cab.add(p); } });
+
+// ------------------------------------------------------------ Tür (Anschlag rechts, 5 Topfbänder, öffnet 110°)
+const DOOR_W = W - 0.003, DOOR_Y0 = CFG.sockel + 0.003, DOOR_H = TOP - 0.003 - DOOR_Y0;
+const pivot = G(); pivot.position.set(W / 2 - 0.0015, 0, DK); scene.add(pivot);
+const door = B(pivot, DOOR_W, DOOR_H, CFG.tuer, M.white, -DOOR_W / 2, DOOR_Y0, CFG.tuer / 2, true); door.userData.hit = { type: 'door' }; hits.push(door);
+B(pivot, 0.012, 0.32, 0.012, M.steel, -DOOR_W + 0.035, 0.94, CFG.tuer + 0.03);                                                   // Griff (Annahme)
+for (const s of [0.95, 0.94 + 0.32 - 0.022]) B(pivot, 0.012, 0.012, 0.03, M.steel, -DOOR_W + 0.035, s, CFG.tuer + 0.015);
+const HINGES = [...Array(5)].map((_, i) => DOOR_Y0 + 0.10 + i * (DOOR_H - 0.20) / 4);
+for (const y of HINGES) {
+  const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.0175, 0.0175, 0.003, 20), M.steel); cup.rotation.x = Math.PI / 2; cup.position.set(-0.024, y, -0.0015); pivot.add(cup);
+  B(pivot, 0.016, 0.012, 0.012, M.steel, -0.018, y - 0.006, -0.006);
+  B(cab, 0.010, 0.05, 0.045, M.steel, Wi / 2 - 0.005, y - 0.025, DK - 0.04);                                                    // Montageplatte an der Seite
+}
+
+// ------------------------------------------------------------ Innenladen
+const drawers = [];
+LB.forEach((yb, i) => {
+  const [zh, clear] = CFG.laden[i];
+  const g = G(); cab.add(g); const y0 = yb - CFG.ladeBoden, zm = (ZB + ZF) / 2, L = CFG.ladeTiefe;
+  const parts = [
+    B(g, LW - 2 * CFG.zarge, CFG.ladeBoden, L - 2 * CFG.zarge, M.inner, 0, y0, zm),                        // Boden
+    B(g, CFG.zarge, zh, L, M.white, -LW / 2 + CFG.zarge / 2, y0, zm, true),                               // Zargen
+    B(g, CFG.zarge, zh, L, M.white, LW / 2 - CFG.zarge / 2, y0, zm, true),
+    B(g, LW - 2 * CFG.zarge, zh, CFG.zarge, M.white, 0, y0, ZB + CFG.zarge / 2, true),                      // Rückwand
+    B(g, LW, zh, CFG.zarge, M.white2, 0, y0, ZF - CFG.zarge / 2, true)                                     // Front
+  ];
+  B(g, 0.11, 0.022, 0.003, M.dark, 0, y0 + zh - 0.034, ZF + 0.0006);                                     // Griffmulde
+  for (const s of [-1, 1]) B(g, 0.004, 0.012, L - 0.02, M.steel, s * (LW / 2 + 0.002), y0 - 0.01, zm);   // Auszug (Laufteil)
+  for (const s of [-1, 1]) { B(cab, CFG.distanz - 0.004, 0.05, L - 0.02, M.white2, s * (Wi / 2 - (CFG.distanz - 0.004) / 2), y0 - 0.03, zm, true); }  // Distanzleiste
+  parts.forEach(m => { m.userData.hit = { type: 'drawer', i }; hits.push(m); });
+  drawers.push({ g, t: 0, target: 0, yb, zh, clear, fill: null });
+});
+
+// ------------------------------------------------------------ Vorräte (Ursprung: Mitte unten)
+const IT = {
+  glas(r, h, inhalt, deckel = '#C8CCD0', fuell = 0.78) { const g = G(); cyl(g, r, h * 0.93, M.glass, 0, 0, 0, 28); cyl(g, r * 0.93, h * 0.93 * fuell, soft(inhalt), 0, 0.002, 0, 20); cyl(g, r * 1.02, h * 0.07, soft(deckel), 0, h * 0.93, 0, 28); return g; },
+  dose(r, h, etikett) { const g = G(); cyl(g, r, h, M.steel, 0, 0, 0, 24); cyl(g, r * 1.005, h * 0.7, soft(etikett), 0, h * 0.15, 0, 24); return g; },
+  flasche(r, h, farbe, kappe = '#2B2B2B', glas = true) { const g = G(); const mat = glas ? std({ color: farbe, roughness: 0.12, transparent: true, opacity: 0.8 }) : soft(farbe);
+    cyl(g, r, h * 0.62, mat, 0, 0, 0, 24); cyl(g, r * 0.32, h * 0.14, mat, 0, h * 0.62, 0, 20, r); cyl(g, r * 0.32, h * 0.18, mat, 0, h * 0.76, 0, 16); cyl(g, r * 0.36, h * 0.06, soft(kappe), 0, h * 0.94, 0, 16);
+    cyl(g, r * 1.01, h * 0.22, soft('#F1E9D8'), 0, h * 0.22, 0, 24); return g; },
+  pack(w, h, d, farbe, band = '#FFFFFF') { const g = G(); RB(g, w, h, d, 0.004, soft(farbe), 0, 0, 0); B(g, w * 0.82, h * 0.18, 0.002, soft(band), 0, h * 0.55, d / 2 + 0.001); return g; },
+  tin(w, h, d, farbe) { const g = G(); RB(g, w, h * 0.9, d, 0.006, soft(farbe), 0, 0, 0); RB(g, w * 1.02, h * 0.12, d * 1.02, 0.006, M.steel, 0, h * 0.88, 0); return g; }
+};
+const at = (p, o, x, y, z) => { o.position.set(x, y, z); p.add(o); return o; };
+const fills = [];
+const xs = n => [...Array(n)].map((_, k) => -LWI / 2 + (k + 0.5) * LWI / n);
+const zIn0 = ZB + CFG.zarge, zIn1 = ZF - CFG.zarge, zs = n => [...Array(n)].map((_, k) => zIn0 + (k + 0.5) * (zIn1 - zIn0) / n);
+const ETI = ['#B0413E', '#C9A227', '#3D6B4F', '#2B4C7E', '#D07A2E', '#7A3B69'];
+const PLAN = [
+  // 1 · innen 30: Öl, Essig, Wein hinten · große Vorratsgläser · Mehl/Zucker vorne
+  (f, y) => { [['#C9B23A', 0.29], ['#7A9A3A', 0.29], ['#5A2A2E', 0.29], ['#C9B23A', 0.27]].forEach(([c, h], k) => at(f, IT.flasche(0.034, h, c), xs(4)[k], y, zs(3)[0]));
+    at(f, IT.glas(0.062, 0.27, '#E8E1CF'), -0.075, y, zs(3)[1]); at(f, IT.glas(0.062, 0.27, '#B8743A'), 0.075, y, zs(3)[1]);
+    ['#F2F2EE', '#E8D9B0', '#F2F2EE'].forEach((c, k) => at(f, IT.pack(0.09, 0.19, 0.065, c, ETI[k]), xs(3)[k], y, zs(3)[2])); },
+  // 2 · innen 25: Müslipackungen, Haferflocken, Gläser
+  (f, y) => { ['#D07A2E', '#2B4C7E', '#3D6B4F'].forEach((c, k) => at(f, IT.pack(0.07, 0.24, 0.19, c), -0.105 + k * 0.075, y, zIn0 + 0.11));
+    at(f, IT.glas(0.05, 0.23, '#D9C49A'), 0.105, y, zIn0 + 0.07); at(f, IT.glas(0.05, 0.23, '#8A5A32'), 0.105, y, zIn0 + 0.19);
+    ['#E8D9B0', '#C9A227', '#F2F2EE'].forEach((c, k) => at(f, IT.pack(0.09, 0.20, 0.06, c, ETI[k + 2]), xs(3)[k], y, zIn1 - 0.06)); },
+  // 3 · innen 13: Konserven
+  (f, y) => { xs(4).forEach((x, a) => zs(5).forEach((z, b) => { if ((a + b) % 7 !== 6) at(f, IT.dose(0.037, 0.118, ETI[(a + 2 * b) % 6]), x, y, z); })); },
+  // 4 · innen 13: Gewürzgläser vorne, Thunfisch hinten
+  (f, y) => { xs(6).forEach((x, a) => zs(8).slice(4).forEach((z, b) => at(f, IT.glas(0.022, 0.10, ['#B8743A', '#6E8B3D', '#C9372C', '#D9B44A'][(a + b) % 4], '#2B2B2B', 0.85), x, y, z)));
+    xs(3).forEach((x, a) => [0, 1].forEach(b => { for (let s = 0; s < 3; s++) at(f, IT.dose(0.043, 0.034, ETI[(a + b) % 6]), x, y + s * 0.035, zIn0 + 0.06 + b * 0.1); })); },
+  // 5 · innen 15: Marmelade, Honig, Teeschachteln
+  (f, y) => { xs(4).forEach((x, a) => zs(5).slice(3).forEach((z, b) => at(f, IT.glas(0.035, 0.12, ['#8E1F2F', '#E0A526', '#C2471F', '#5A1F3A'][(a + b) % 4], ETI[(a + b + 1) % 6]), x, y, z)));
+    [-0.075, 0.075].forEach((x, k) => [0, 1].forEach(b => at(f, IT.pack(0.14, 0.075, 0.07, ['#3D6B4F', '#7A3B69'][k], '#F2F2EE'), x, y, zIn0 + 0.05 + b * 0.1))); },
+  // 6 · innen 30: Spaghetti-Gläser, große Dosen, Flaschen
+  (f, y) => { at(f, IT.glas(0.045, 0.29, '#E3C77A', '#2B2B2B', 0.9), -0.1, y, zs(3)[0]); at(f, IT.glas(0.045, 0.29, '#E3C77A', '#2B2B2B', 0.9), -0.1, y, zs(3)[1]);
+    at(f, IT.tin(0.11, 0.24, 0.11, '#F2F2EE'), 0.07, y, zs(3)[0]); at(f, IT.tin(0.11, 0.24, 0.11, '#2F5A43'), 0.07, y, zs(3)[1]);
+    [-0.1, -0.03, 0.04, 0.11].forEach((x, k) => at(f, IT.flasche(0.033, 0.29, ['#2E4A2A', '#5A2A2E', '#D9E4E8', '#2E4A2A'][k]), x, y, zs(3)[2])); },
+  // 7 · innen 23: Vorratsdosen, Nudelgläser
+  (f, y) => { xs(3).forEach((x, k) => at(f, IT.tin(0.095, 0.22, 0.095, ['#F2F2EE', '#DCD6CA', '#F2F2EE'][k]), x, y, zIn1 - 0.07));
+    xs(3).forEach((x, k) => at(f, IT.glas(0.045, 0.21, ['#E3C77A', '#C9A227', '#8A5A32'][k]), x, y, zs(3)[1]));
+    xs(3).forEach((x, k) => at(f, IT.glas(0.045, 0.21, ['#D9C49A', '#B8743A', '#E8E1CF'][k]), x, y, zs(3)[0])); }
+];
+drawers.forEach((d, i) => { const f = G(); f.visible = false; d.g.add(f); fills.push(f); d.fill = f; PLAN[i](f, d.yb); });
+{ // Fachböden: Tee, Kaffee, Backzutaten, Reserve
+  const f = G(); f.visible = false; cab.add(f); fills.push(f); const top = k => FB[k] + CFG.fach, z1 = ZB + 0.09, z2 = ZF - 0.09;
+  ['#7A3B69', '#C9A227', '#2B4C7E'].forEach((c, k) => at(f, IT.tin(0.08, 0.15, 0.08, c), xs(3)[k] + 0.012, top(0), z2));
+  at(f, IT.tin(0.10, 0.18, 0.10, '#3A2A22'), -0.1, top(0), z1); at(f, IT.pack(0.16, 0.20, 0.06, '#C9372C'), 0.06, top(0), z1);
+  ['#E8D9B0', '#F2F2EE', '#D07A2E', '#3D6B4F'].forEach((c, k) => at(f, IT.pack(0.06, 0.12, 0.04, c, ETI[k]), xs(4)[k], top(1), z2));
+  at(f, IT.glas(0.05, 0.16, '#F2F2EE'), -0.08, top(1), z1); at(f, IT.glas(0.05, 0.16, '#B8743A'), 0.06, top(1), z1);
+  [-0.09, 0.0, 0.09].forEach((x, k) => at(f, IT.pack(0.08, 0.17, 0.25, ['#D9C49A', '#C9A227', '#DCD6CA'][k]), x, top(2), (ZB + ZF) / 2));
+}
+
+// ------------------------------------------------------------ Maße (Hilfslinien nur bei „Maße“)
+const dims = G(); dims.visible = false; scene.add(dims); const axis = { x: [], y: [], z: [], f: [] }; let curAxis = 'y';
+const dimMat = new THREE.LineBasicMaterial({ color: '#1E2A36' });
+function label(text, pos, cls = '') { const el = document.createElement('div'); el.className = 'dim ' + cls; el.textContent = text; const o = new CSS2DObject(el); o.position.copy(pos); dims.add(o); axis[curAxis].push(o); return o; }
+function line(pts) { const l = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), dimMat); dims.add(l); axis[curAxis].push(l); }
+function vdim(x, z, a, b, text, cls = '', off = 0, ly = null) { curAxis = 'y'; const k = 0.01; line([V3(x, a, z), V3(x, b, z), V3(x - k, a - k, z), V3(x + k, a + k, z), V3(x - k, b - k, z), V3(x + k, b + k, z), V3(x - 0.02, a, z), V3(x + 0.02, a, z), V3(x - 0.02, b, z), V3(x + 0.02, b, z)]); label(text, V3(x + off, ly ?? (a + b) / 2, z), cls); }
+function hdim(y, z, a, b, text, cls = '', dy = 0) { curAxis = 'x'; const k = 0.01; line([V3(a, y, z), V3(b, y, z), V3(a - k, y - k, z), V3(a + k, y + k, z), V3(b - k, y - k, z), V3(b + k, y + k, z), V3(a, y - 0.02, z), V3(a, y + 0.02, z), V3(b, y - 0.02, z), V3(b, y + 0.02, z)]); label(text, V3((a + b) / 2, y + dy, z), cls); }
+function zdim(x, y, a, b, text, cls = '', dy = 0) { curAxis = 'z'; const k = 0.008; line([V3(x, y, a), V3(x, y, b), V3(x, y - k, a - k), V3(x, y + k, a + k), V3(x, y - k, b - k), V3(x, y + k, b + k), V3(x, y - 0.015, a), V3(x, y + 0.015, a), V3(x, y - 0.015, b), V3(x, y + 0.015, b)]); label(text, V3(x, y + dy, (a + b) / 2), cls); }
+{
+  const zf = CFG.tiefe + 0.02, xa = -W / 2 - 0.07, xb = W / 2 + 0.30, xc = W / 2 + 0.44;
+  vdim(xa, zf, 0, LB[0], 'Boden → Lade 1: ' + cm(LB[0]), 't', -0.07);
+  LB.forEach((y, i) => vdim(xa, zf, y, y + CFG.laden[i][1], `Lade ${i + 1} · innen ${cm(CFG.laden[i][1])}`, 'l', -0.08));
+  FB.forEach((y, i) => vdim(xa, zf, y + CFG.fach, i < FB.length - 1 ? FB[i + 1] : Y_TOP_IN, 'Fach ' + cm(i < FB.length - 1 ? FB[i + 1] - y - CFG.fach : Y_TOP_IN - y - CFG.fach), '', -0.06));
+  vdim(xa, zf, TOP, CFG.raum, 'Blende ' + cm(CFG.blende), 't', -0.06);
+  vdim(xb, zf, 0, TOP, 'Schrank ' + cm(TOP), 't', 0, 2.15); vdim(xc, zf, 0, CFG.raum, 'Raum ' + cm(CFG.raum), 't', 0, 1.6);
+  axis.f = axis.y.splice(0);   // Ketten vorne: nur in Vorder-/Schrägansicht
+  const xr = W / 2 + 0.06, zr = 0.25;   // rechts an der Seite: Zargenhöhe (außerhalb des Türschwenks)
+  LB.forEach((y, i) => vdim(xr, zr, y - CFG.ladeBoden, y - CFG.ladeBoden + CFG.laden[i][0], 'Lade ' + cm(CFG.laden[i][0]) + ' hoch', '', 0.07));
+  hdim(0.035, zf, -W / 2, W / 2, 'außen ' + cm(W)); hdim(Y_TOP_IN - 0.06, ZF, -Wi / 2, Wi / 2, 'innen ' + cm(Wi));
+  hdim(LB[5] + 0.02, ZF + 0.002, -LWI / 2, LWI / 2, 'Lade innen ~' + cm(LWI));
+  zdim(W / 2 + 0.03, TOP + 0.035, 0, CFG.tiefe, 'Tiefe mit Tür ' + cm(CFG.tiefe)); zdim(W / 2 + 0.03, FB[0] + CFG.fach + 0.01, ZB, ZF, 'Fachboden tief ' + cm(CFG.ladeTiefe));
+  zdim(W / 2 + 0.03, LB[1] + 0.20, ZB, ZF, 'Ladentiefe ' + cm(CFG.ladeTiefe)); zdim(W / 2 + 0.03, CFG.sockel / 2, CFG.tiefe - CFG.tuer - CFG.sockelZurueck, CFG.tiefe - CFG.tuer, 'Sockel ' + cm(CFG.sockelZurueck) + ' zurück');
+}
+const tags = G(); tags.visible = false; scene.add(tags);
+function tag(text, pos) { const el = document.createElement('div'); el.className = 'dim tag'; el.textContent = text; const o = new CSS2DObject(el); o.position.copy(pos); tags.add(o); }
+tag('Blende 7 cm bis zur Decke', V3(0, TOP + 0.035, CFG.tiefe));
+tag('5 Topfbänder, Anschlag rechts, öffnet 110°', V3(Wi / 2 - 0.01, HINGES[3], DK - 0.05));
+tag('Innenlade auf Vollauszug, seitlich Distanzleiste', V3(-LW / 2, LB[1] + 0.06, ZF));
+tag('Fachboden auf 4 Pins, Lochreihe 32 mm – verstellbar', V3(-Wi / 2 + 0.01, FB[1] + 0.05, ZB + 0.04));
+tag('Sockel 8 cm, 4 cm zurückversetzt', V3(0, CFG.sockel * 0.5, DK - CFG.sockelZurueck));
+tag('Griff (Annahme)', V3(-W / 2 + 0.04, 1.12, CFG.tiefe + 0.04));
+
+// ------------------------------------------------------------ Licht
+const hemi = new THREE.HemisphereLight('#FFFFFF', '#D8CFC2', 1.0); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#FFFFFF', 1.5); sun.position.set(-1.3, 3.2, 2.6); sun.castShadow = true;
+sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); Object.assign(sun.shadow.camera, { left: -1.2, right: 1.2, top: 2.8, bottom: -0.2, near: 0.5, far: 8 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.01; scene.add(sun);
+
+// ------------------------------------------------------------ Bedienung
+const state = { door: 0, doorT: 0, all: false, fill: false, dims: false, tags: false };
+const $ = id => document.getElementById(id);
+const bDoor = $('b-door'), bAll = $('b-all'), bFill = $('b-fill'), bDims = $('b-dims'), bTags = $('b-tags');
+function sync() {
+  bDoor.textContent = state.doorT ? 'Tür schließen' : 'Tür öffnen'; bDoor.setAttribute('aria-pressed', !!state.doorT);
+  state.all = drawers.every(d => d.target === 1); bAll.setAttribute('aria-pressed', state.all);
+  bFill.setAttribute('aria-pressed', state.fill); bDims.setAttribute('aria-pressed', state.dims); bTags.setAttribute('aria-pressed', state.tags);
+  fills.forEach(f => f.visible = state.fill); dims.visible = state.dims; tags.visible = state.tags;
+  dims.children.forEach(o => { if (o.isCSS2DObject) o.visible = state.dims; }); tags.children.forEach(o => o.visible = state.tags);
+  wake();
+}
+function setDoor(open) { state.doorT = open ? 1 : 0; if (!open) drawers.forEach(d => d.target = 0); sync(); }
+bDoor.onclick = () => setDoor(!state.doorT);
+bAll.onclick = () => { const out = !drawers.every(d => d.target === 1); if (out) state.doorT = 1; drawers.forEach(d => d.target = out ? 1 : 0); sync(); };
+bFill.onclick = () => { state.fill = !state.fill; if (state.fill) state.doorT = 1; sync(); };
+bDims.onclick = () => { state.dims = !state.dims; if (state.dims) $('info').open = false; sync(); };
+bTags.onclick = () => { state.tags = !state.tags; sync(); };
+
+// Antippen: Tür auf/zu, Lade heraus/hinein
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let down = null;
+renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; down = null;
+  const r = renderer.domElement.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(hits, false)[0]; if (!h) return;
+  const info = h.object.userData.hit;
+  if (info.type === 'door') setDoor(!state.doorT);
+  else if (state.door > 0.6) { const d = drawers[info.i]; d.target = d.target ? 0 : 1; sync(); }
+});
+
+const VIEWS = {
+  front: { dir: V3(0, 0.03, 1), tgt: V3(0.1, 1.27, 0.3), nh: 2.75, nw: 1.65 },
+  oblique: { dir: V3(-0.75, 0.2, 1), tgt: V3(0, 1.25, 0.35), nh: 2.75, nw: 1.4 },
+  side: { dir: V3(1, 0.08, 0.12), tgt: V3(0, 1.27, 0.35), nh: 2.75, nw: 1.2 },
+  laden: { dir: V3(-0.35, 0.45, 1), tgt: V3(0, 0.82, 0.45), nh: 1.75, nw: 1.0 },
+  faecher: { dir: V3(-0.3, 0.05, 1), tgt: V3(0, 2.06, 0.35), nh: 0.95, nw: 0.75 }
+};
+let camAnim = null;
+function goView(k, instant) {
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === k));
+  if ((k === 'laden' || k === 'faecher') && !state.doorT) { state.doorT = 1; sync(); }
+  const v = VIEWS[k], fov = camera.fov * Math.PI / 180;
+  const dist = Math.max(v.nh / 2 / Math.tan(fov / 2), v.nw / 2 / (Math.tan(fov / 2) * camera.aspect)) * 1.05;
+  const pos = v.tgt.clone().add(v.dir.clone().normalize().multiplyScalar(dist));
+  if (instant) { camera.position.copy(pos); controls.target.copy(v.tgt); controls.update(); wake(); return; }
+  camAnim = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: v.tgt.clone(), s: performance.now() }; wake();
+}
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => goView(b.dataset.view));
+
+$('info-p').textContent = 'Weißer Apothekerschrank mit Tür und Innenladen, darüber Fachböden. Lade antippen (bei offener Tür) zieht sie heraus.';
+const fact = [
+  `Außen ${cm(W)} cm breit · ${cm(CFG.tiefe)} cm tief (mit Tür) · ${cm(TOP)} cm hoch. Raum ${cm(CFG.raum)} cm, Blende ${cm(CFG.blende)} cm bis zur Decke`,
+  `Innen ${cm(Wi)} cm breit (Seiten je ${Math.round(T * 1000)} mm). Laden und Fachböden ${cm(CFG.ladeTiefe)} cm tief, Lade innen ca. ${cm(LWI)} cm breit`,
+  `Laden von unten, in cm (lichte Höhe zum Hineinstellen / Lade selbst): ${CFG.laden.map((l, i) => `${i + 1}: ${cm(l[1])} / ${cm(l[0])}`).join(' · ')}`,
+  `Oberkante Boden der 1. Lade ${cm(LB[0])} cm über dem Fußboden. Ladenböden (Oberkante) auf ${LB.map(cm).join(' · ')} cm`,
+  `Darüber ${CFG.faecher} Fachböden auf Pins, Lochreihe 32 mm, Abstände je ca. ${cm(gapF)} cm (Fachboden ${Math.round(CFG.fach * 1000)} mm). Erster Fachboden liegt auf ${cm(Y_F1)} cm`,
+  `Tür weiß, Anschlag rechts, 5 Topfbänder, öffnet 110°`,
+  `Annahmen: Platten ${Math.round(T * 1000)} mm, Rückwand ${Math.round(CFG.rueck * 1000)} mm, Tür ${Math.round(CFG.tuer * 1000)} mm, Sockel ${cm(CFG.sockel)} cm (${cm(CFG.sockelZurueck)} cm zurück), Ladenboden und Zargen ${Math.round(CFG.ladeBoden * 1000)} mm, Vollauszug auf Distanzleisten je ${Math.round(CFG.distanz * 1000)} mm, Griff links`
+];
+$('facts').innerHTML = fact.map(f => `<li>${f}</li>`).join('');
+$('warn').textContent = 'Mit dem Tischler klären: Distanzleisten und Topfbänder so wählen, dass die Laden beim Herausziehen nicht an den Bändern streifen. Griff oder Druckknopf-Öffner nach Wunsch.';
+
+// ------------------------------------------------------------ Größe, Schleife (nur bei Bedarf)
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h); labelR.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); wake(); }
+addEventListener('resize', resize);
+const ease = x => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const step = (v, t, s) => v + Math.sign(t - v) * Math.min(Math.abs(t - v), s);
+let raf = 0, last = 0;
+function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+controls.addEventListener('change', wake);
+function loop(now) {
+  raf = 0; const dt = Math.min(0.05, (now - last) / 1000); last = now; let busy = false;
+  const maxOut = Math.max(...drawers.map(d => d.t));
+  const doorGoal = state.doorT || maxOut > 0.02 ? (state.doorT ? 1 : state.door) : 0;   // Tür schließt erst, wenn alle Laden drin sind
+  const nd = step(state.door, doorGoal, dt * 1.4); if (nd !== state.door) busy = true; state.door = nd;
+  pivot.rotation.y = ease(state.door) * 110 * Math.PI / 180;
+  drawers.forEach((d, i) => { const goal = state.door > 0.75 ? d.target : 0; const delay = state.all && d.target ? i * 0.04 : 0;
+    const nt = step(d.t, goal, dt * 2.2); if (nt !== d.t) busy = true; d.t = nt; d.g.position.z = ease(Math.max(0, Math.min(1, d.t * (1 + delay) - delay))) * 0.42; });
+  if (camAnim) { const k = Math.min(1, (now - camAnim.s) / 700), ek = ease(k); camera.position.lerpVectors(camAnim.p0, camAnim.p1, ek); controls.target.lerpVectors(camAnim.t0, camAnim.t1, ek); busy = true; if (k >= 1) camAnim = null; }
+  if (state.dims) { const dd = camera.position.clone().sub(controls.target).normalize(); const vis = { x: Math.abs(dd.z) > 0.35, y: true, z: Math.abs(dd.x) > 0.35, f: Math.abs(dd.z) > 0.5 }; for (const a in axis) for (const o of axis[a]) o.visible = vis[a]; }
+  const moved = controls.update();
+  renderer.render(scene, camera); labelR.render(scene, camera);
+  if ((busy || moved) && !raf) raf = requestAnimationFrame(loop);
+}
+sync(); resize(); goView('oblique', true);
+if (innerWidth > 700) $('info').open = true;
+window.__apo = { CFG, LB, FB, TOP, state, drawers, camera, controls, wake, renders: () => renderer.info.render.frame };
+</script>
+</body>
+</html>

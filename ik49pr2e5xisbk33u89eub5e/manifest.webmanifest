@@ -1,11 +1,11 @@
 {
-  "name": "Wohnung 3D",
-  "short_name": "Wohnung 3D",
+  "name": "3D-Modelle",
+  "short_name": "3D-Modelle",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "any",
-  "background_color": "#111315",
+  "background_color": "#F4F3F0",
   "theme_color": "#96652F",
   "icons": [
     {

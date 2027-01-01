@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="m3d" content="spiegel">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="3D-Modelle">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style id="m3d-css">
+.m3d-back { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px 0 8px; border: 1px solid var(--line, #C5CBD1); border-radius: 8px; color: inherit; text-decoration: none; font: 500 13px 'IBM Plex Sans', system-ui, sans-serif; white-space: nowrap; background: transparent; }
+.m3d-back:hover { border-color: #8A949E; }
+.m3d-back svg { width: 16px; height: 16px; }
+.head .m3d-back { margin-bottom: 10px; }
+@media (max-width: 760px) { .head .m3d-back { display: none; } }
+</style>
+<script src="app.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spiegelschrank Garderobe</title>
+<meta name="claude:search" content="Spiegelschrank Garderobe 3D Modell Wildeiche indirektes Licht LED Laden Varianten Rahmen">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root { --ink: #1E2A36; --mut: #5B6773; --line: #D9DDE1; --bg: #F4F3F0; --acc: #1F5FBF; --warn: #9A5B00; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 14px/1.4 'IBM Plex Sans', system-ui, sans-serif; }
+body { display: flex; flex-direction: column; overflow: hidden; }
+header { padding: 10px 16px 8px; padding-top: max(10px, env(safe-area-inset-top)); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; border-bottom: 1px solid var(--line); background: #fff; }
+h1 { font-size: 16px; font-weight: 600; margin: 0; }
+h1 small { display: block; font-weight: 400; font-size: 12px; color: var(--mut); }
+.bars { display: flex; flex-direction: column; gap: 6px; margin-left: auto; align-items: flex-end; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+.bar .cap { font-size: 12px; color: var(--mut); margin-right: 2px; }
+.bar .sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
+button { font: 500 13px 'IBM Plex Sans', sans-serif; color: var(--ink); background: #fff; border: 1px solid #C5CBD1; border-radius: 8px; padding: 0 12px; min-height: 40px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+button:hover { border-color: #8A949E; }
+button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.seg { display: inline-flex; }
+.seg button { border-radius: 0; margin-left: -1px; }
+.seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+.seg button:last-child { border-radius: 0 8px 8px 0; }
+#stage { position: relative; flex: 1; min-height: 0; }
+#stage canvas { display: block; touch-action: none; }
+#labels { position: absolute; inset: 0; pointer-events: none; }
+.dim { font: 500 11.5px 'IBM Plex Mono', monospace; color: var(--ink); background: rgba(255,255,255,.88); border: 1px solid #C9CFD5; border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+.dim.l { color: #fff; background: #3D6B4F; border-color: #3D6B4F; }
+.dim.t { color: #fff; background: var(--ink); border-color: var(--ink); }
+.dim.tag { font: 500 12px 'IBM Plex Sans', sans-serif; color: #4A3200; background: #FFF4DC; border-color: #D9A54A; }
+#info { position: absolute; left: 12px; bottom: 12px; bottom: max(12px, env(safe-area-inset-bottom)); max-width: 350px; max-height: calc(100% - 24px); overflow: auto; background: rgba(255,255,255,.96); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+#info summary { cursor: pointer; font-weight: 600; min-height: 24px; }
+#info p { margin: 6px 0 0; }
+#info ul { margin: 6px 0 0; padding-left: 16px; }
+#info li { margin: 2px 0; }
+#info .w { color: var(--warn); margin-top: 6px; }
+#hint { position: absolute; right: 12px; bottom: 12px; bottom: max(12px, env(safe-area-inset-bottom)); font-size: 12px; color: var(--mut); background: rgba(255,255,255,.8); padding: 3px 8px; border-radius: 6px; }
+@media (max-width: 700px) {
+  header { padding: 8px 10px; }
+  .bars { margin-left: 0; width: 100%; align-items: stretch; }
+  .bar { justify-content: flex-start; }
+  .bar .sep { display: none; }
+  .bar .cap { display: none; }
+  .seg button { padding: 0 8px; }
+  button { padding: 0 9px; }
+  #info { left: 8px; right: 8px; max-width: none; max-height: 55%; }
+  #info:not([open]) { right: auto; }
+  #hint { display: none; }
+  .dim { font-size: 10px; padding: 1px 3px; }
+  .dim.tag { font-size: 10.5px; white-space: normal; max-width: 150px; }
+  .dim.v { padding: 3px 1px; }
+  .dim.v span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); }
+}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body>
+<header>
+  <a class="m3d-back" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Alle Modelle</a>
+  <h1>Spiegelschrank Garderobe<small>Ostwand Vorzimmer · Wildeiche · gewählt: dein Entwurf · Stand 26.12.2026</small></h1>
+  <div class="bars">
+    <div class="bar">
+      <span class="cap">Spiegel</span>
+      <span class="seg" role="group" aria-label="Spiegel">
+        <button data-frame="ohne" aria-pressed="true">vollflächig</button>
+        <button data-frame="schwarz" aria-pressed="false">schwarzer Rahmen</button>
+      </span>
+    </div>
+    <div class="bar">
+      <button id="b-door" aria-pressed="false">Öffnen</button>
+      <button id="b-light" aria-pressed="false">Indirektes Licht</button>
+      <button id="b-fill" aria-pressed="false">Befüllt</button>
+      <button id="b-dims" aria-pressed="false">Maße</button>
+      <button id="b-tags" aria-pressed="false">Teile benennen</button>
+      <span class="sep"></span>
+      <span class="seg" role="group" aria-label="Ansicht">
+        <button data-view="front" aria-pressed="false">Vorne</button>
+        <button data-view="oblique" aria-pressed="true">Schräg</button>
+        <button data-view="side" aria-pressed="false">Seite</button>
+        <button data-view="inside" aria-pressed="false">Innen</button>
+        <button data-view="top" aria-pressed="false">Oben</button>
+        <button data-view="led" aria-pressed="false">Licht-Detail</button>
+      </span>
+    </div>
+  </div>
+</header>
+<div id="stage">
+  <div id="labels"></div>
+  <details id="info">
+    <summary id="info-h">Maße &amp; Annahmen</summary>
+    <p id="info-p"></p>
+    <ul id="facts"></ul>
+    <div class="w" id="warn"></div>
+  </details>
+  <div id="hint">Ziehen = drehen · zwei Finger / Mausrad = zoomen</div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+// ------------------------------------------------------------ Dein Entwurf – Quelle: Vorgabe
+const CFG = {
+  abBoden: 0.20, breite: 0.60, tiefeInnen: 0.12, hoehe: 1.75,
+  brett: 0.020,       // Annahme 20 mm Wildeiche
+  rueck: 0.008,       // Annahme 8 mm
+  ueberstand: 0.04, tuer: 0.019, spiegel: 0.004,
+  // von unten: L = Lade (Boden + Front), A = Luft. Auf 1,75 verteilt  Luft je 17, Schlüsselfach 34
+  fach: [['L', 0.15], ['A', 0.17], ['L', 0.15], ['A', 0.17], ['L', 0.15], ['A', 0.17], ['L', 0.09], ['A', 0.34], ['L', 0.15], ['A', 0.17]],
+  hakenUnterLade: 8, haken: 5,
+  auslassY: 2.00,     // Wandauslass knapp über dem Korpus (statt 1,90 laut Elektroplan Nr. 3)
+  holz: '#A88A66'
+};
+const t = CFG.brett, W = CFG.breite, Wi = W - 2 * t, Di = CFG.tiefeInnen, D = Di + CFG.rueck;
+const Hi = CFG.fach.reduce((s, f) => s + f[1], 0), H = Hi + 2 * t, Y0 = CFG.abBoden;
+const U = CFG.ueberstand, Wd = W + 2 * U, Hd = H + 2 * U, ZD = D + 0.002;
+const cm = v => (Math.round(v * 1000) / 10).toLocaleString('de-AT', { maximumFractionDigits: 1 });
+
+// ------------------------------------------------------------ Szene
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+RectAreaLightUniformsLib.init();
+const labelR = new CSS2DRenderer({ element: document.getElementById('labels') });
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 50);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.screenSpacePanning = true;
+controls.minDistance = 0.08; controls.maxDistance = 7; controls.maxPolarAngle = Math.PI * 0.75;
+
+// ------------------------------------------------------------ Texturen (Holz wie im Wohnungsmodell)
+let seed = 4242; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; const rr = (a, b) => a + (b - a) * rnd();
+function woodCanvas(g, w, h, base, opts = {}) {
+  g.fillStyle = base; g.fillRect(0, 0, w, h);
+  const n = opts.lines || 260;
+  for (let i = 0; i < n; i++) {
+    const p = rnd() * h, amp = rr(1, 6), freq = rr(0.002, 0.01), ph = rr(0, 6);
+    g.strokeStyle = `rgba(${opts.dark},${rr(0.03, 0.13)})`; g.lineWidth = rr(0.5, 2.4); g.beginPath();
+    for (let x = 0; x <= w; x += 8) { const off = Math.sin(x * freq + ph) * amp; x ? g.lineTo(x, p + off) : g.moveTo(x, p + off); }
+    g.stroke();
+  }
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${opts.dark},${rr(0.05, 0.18)})`; g.fillRect(rnd() * w, rnd() * h, rr(3, 9), 1); }
+  for (let i = 0; i < (opts.knots || 0); i++) { const x = rnd() * w, y = rnd() * h, rx = rr(6, 16), ry = rx * rr(0.35, 0.6); for (let k = 4; k >= 1; k--) { g.fillStyle = `rgba(${opts.dark},${0.04 + 0.04 * (4 - k)})`; g.beginPath(); g.ellipse(x, y, rx * k / 2.2, ry * k / 2.2, 0, 0, 2 * Math.PI); g.fill(); } }
+}
+function canvasTex(w, h, draw, srgb = true) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const tx = new THREE.CanvasTexture(c); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  if (srgb) tx.colorSpace = THREE.SRGBColorSpace; return tx;
+}
+const woodTexH = canvasTex(1024, 1024, (g, w, h) => woodCanvas(g, w, h, CFG.holz, { lines: 340, dark: '70,42,20', knots: 4 }));
+const woodTexV = woodTexH.clone(); woodTexV.center.set(0.5, 0.5); woodTexV.rotation = Math.PI / 2; woodTexV.needsUpdate = true;
+const std = o => new THREE.MeshStandardMaterial(o);
+const M = {
+  oakH: std({ map: woodTexH, roughness: 0.58 }),
+  oakV: std({ map: woodTexV, roughness: 0.58 }),
+  lackW: std({ color: '#F2F1ED', roughness: 0.42 }),
+  lackS: std({ color: '#1D1E20', roughness: 0.45 }),
+  mirror: std({ color: '#E3EAEC', roughness: 0.03, metalness: 1.0 }),
+  wall: std({ color: '#F1EEE8', roughness: 0.92 }),
+  floor: std({ color: '#CDAE84', roughness: 0.7 }),
+  brass: std({ color: '#B8935A', roughness: 0.32, metalness: 0.9 }),
+  steel: std({ color: '#B9BEC2', roughness: 0.3, metalness: 0.9 }),
+  hinge: std({ color: '#9AA0A5', roughness: 0.4, metalness: 0.8 }),
+  alu: std({ color: '#C3C8CC', roughness: 0.35, metalness: 0.85, side: THREE.DoubleSide }),
+  diff: std({ color: '#EFEDE8', roughness: 0.55, emissive: '#FFD3A0', emissiveIntensity: 0, transparent: true, opacity: 0.9, side: THREE.DoubleSide }),
+  cob: new THREE.MeshBasicMaterial({ color: '#E8C873' }),
+  trafo: std({ color: '#D5D8DB', roughness: 0.45, metalness: 0.3 }),
+  plastic: std({ color: '#F6F6F4', roughness: 0.5 }),
+  cable: std({ color: '#ECECE8', roughness: 0.6 }),
+  felt: std({ color: '#8E9094', roughness: 1 }),
+  felt2: std({ color: '#B7AE9F', roughness: 1 }),
+  keyTag: [std({ color: '#2F5A43', roughness: 0.6 }), std({ color: '#B0413E', roughness: 0.6 }), std({ color: '#2B4C7E', roughness: 0.6 })]
+};
+M.floor.map = canvasTex(1024, 1024, (g, w, h) => { const cols = 6, cw = w / cols; for (let c = 0; c < cols; c++) { let y = -rnd() * h; while (y < h) { const len = rr(0.5, 0.9) * h; g.save(); g.beginPath(); g.rect(c * cw, y, cw, len); g.clip(); g.translate(c * cw, y); const base = new THREE.Color('#CDAE84').offsetHSL(0, 0, rr(-0.04, 0.03)).getStyle(); g.fillStyle = base; g.fillRect(0, 0, cw, len); for (let i = 0; i < 24; i++) { g.strokeStyle = `rgba(90,60,30,${rr(0.03, 0.1)})`; g.lineWidth = rr(0.5, 2); const x = rnd() * cw; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + rr(-6, 6), len); g.stroke(); } g.restore(); g.fillStyle = 'rgba(80,55,30,.35)'; g.fillRect(c * cw, y, cw, 2); y += len; } g.fillStyle = 'rgba(80,55,30,.3)'; g.fillRect(c * cw, 0, 2, h); } });
+M.floor.map.repeat.set(1 / 1.2, 1 / 1.2);
+
+function boxGeo(w, h, d) {
+  const g = new THREE.BoxGeometry(w, h, d), uv = g.attributes.uv, dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+  for (let f = 0; f < 6; f++) for (let i = 0; i < 4; i++) { const k = f * 4 + i; uv.setXY(k, uv.getX(k) * dims[f][0], uv.getY(k) * dims[f][1]); }
+  return g;
+}
+// Quader: x/z = Mitte, y0 = Unterkante
+function B(p, w, h, d, mat, x, y0, z, o = {}) { const m = new THREE.Mesh(boxGeo(w, h, d), mat); m.position.set(x, y0 + h / 2, z); m.castShadow = o.cast !== false; m.receiveShadow = true; p.add(m); return m; }
+const soft = c => std({ color: c, roughness: 0.95 });
+const RB = (p, w, h, d, r, mat, x, y0, z) => { const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2 - 1e-4, h / 2 - 1e-4, d / 2 - 1e-4)), mat); m.position.set(x, y0 + h / 2, z); m.castShadow = m.receiveShadow = true; p.add(m); return m; };
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+function tube(p, pts, r = 0.0025, mat = M.cable) { const c = new THREE.CatmullRomCurve3(pts.map(a => V3(...a))); const m = new THREE.Mesh(new THREE.TubeGeometry(c, 40, r, 8), mat); m.castShadow = true; p.add(m); return m; }
+
+// ------------------------------------------------------------ Raum: Wand (z = 0) und Boden (y = 0)
+const room = new THREE.Group(); scene.add(room);
+const wallM = new THREE.Mesh(new THREE.PlaneGeometry(6, 2.6), M.wall); wallM.position.set(0, 1.3, 0); wallM.receiveShadow = true; room.add(wallM);
+const floorM = new THREE.Mesh(new THREE.PlaneGeometry(6, 3), M.floor); floorM.rotation.x = -Math.PI / 2; floorM.position.set(0, 0, 1.5); floorM.receiveShadow = true; room.add(floorM);
+B(room, 6, 0.06, 0.012, std({ color: '#FFFFFF', roughness: 0.5 }), 0, 0, 0.006, { cast: false });
+
+// ------------------------------------------------------------ Gegenstände (Ursprung: Mitte unten)
+const G = () => new THREE.Group();
+const at = (p, g, x, y, z, ry = 0) => { g.position.set(x, y, z); g.rotation.y = ry; p.add(g); return g; };
+const IT = {
+  knirps(c) { const g = G(); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.02, 0.22, 20), soft(c)); m.rotation.z = Math.PI / 2; m.position.set(-0.01, 0.024, 0); m.castShadow = true; g.add(m); const h = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.035, 16), soft('#2A2A2A')); h.rotation.z = Math.PI / 2; h.position.set(0.115, 0.024, 0); g.add(h); return g; },
+  sitz(cs) { const g = G(); cs.forEach((c, k) => RB(g, 0.22, 0.028, 0.096, 0.008, soft(c), 0, k * 0.029, 0)); return g; },
+  pantoffeln(c) { const g = G(); for (let s = 0; s < 2; s++) { const yy = s * 0.045; RB(g, 0.26, 0.018, 0.09, 0.008, soft('#5B544C'), 0, yy, 0); RB(g, 0.13, 0.026, 0.084, 0.012, soft(c), s ? -0.06 : 0.06, yy + 0.017, 0); } return g; },
+  schal(c) { const g = G(); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.033, 0.033, 0.095, 24), soft(c)); m.rotation.x = Math.PI / 2; m.position.y = 0.033; m.castShadow = true; g.add(m); return g; },
+  handschuhe() { const g = G(); ['#2B2B2B', '#6B4A33', '#5A6E86'].forEach((c, k) => RB(g, 0.1, 0.018, 0.084, 0.008, soft(c), 0, k * 0.019, 0)); return g; },
+  haube(c) { const g = G(); const m = new THREE.Mesh(new THREE.SphereGeometry(0.048, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), soft(c)); m.scale.set(1, 1.1, 1); m.castShadow = true; g.add(m); const pom = new THREE.Mesh(new THREE.SphereGeometry(0.017, 16, 12), soft('#E8E2D6')); pom.position.y = 0.055; g.add(pom); return g; },
+  muetze(c) { const g = G(); const m = new THREE.Mesh(new THREE.SphereGeometry(0.043, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), soft(c)); m.scale.set(1, 0.8, 1); m.castShadow = true; g.add(m); RB(g, 0.075, 0.006, 0.038, 0.003, soft(c), 0, 0, 0.034); return g; },
+  tuecher() { const g = G(); ['#D9CDB8', '#9AA7B0', '#B5895F'].forEach((c, k) => RB(g, 0.08, 0.016, 0.088, 0.005, soft(c), 0, k * 0.017, 0)); return g; },
+  taschen() { const g = G(); [['#E3DCCB', 0.20, 0.010], ['#B48A5A', 0.17, 0.006], ['#3A3A3A', 0.14, 0.012]].forEach(([c, hh, th], k) => B(g, th, hh, 0.095, soft(c), k * 0.022, 0, 0)); return g; },
+  taschentuecher(n = 3) { const g = G(); for (let k = 0; k < n; k++) RB(g, 0.105, 0.024, 0.052, 0.004, std({ color: k % 2 ? '#F4F6F8' : '#DDE8F2', roughness: 0.6 }), 0, k * 0.025, 0); return g; },
+  brille(c) { const g = G(); for (const sx of [-1, 1]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.004, 24), std({ color: c, roughness: 0.15, metalness: 0.3 })); l.scale.set(1, 1, 0.8); l.position.set(sx * 0.027, 0.006, 0); g.add(l); } B(g, 0.108, 0.006, 0.006, std({ color: c, roughness: 0.4 }), 0, 0, -0.015); return g; },
+  buff(c) { const g = G(); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.027, 0.027, 0.095, 24), soft(c)); m.rotation.x = Math.PI / 2; m.position.y = 0.027; m.castShadow = true; g.add(m); return g; },
+  duenneHauben() { const g = G(); ['#2F2F35', '#7C6A8A', '#A9A398'].forEach((c, k) => RB(g, 0.13, 0.012, 0.085, 0.005, soft(c), 0, k * 0.013, 0)); return g; },
+  schale() { const g = G(); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.055, 0.03, 32, 1, true), std({ color: '#3B3F44', roughness: 0.4, side: THREE.DoubleSide })); m.position.y = 0.015; g.add(m); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.004, 32), std({ color: '#3B3F44', roughness: 0.4 })); b.position.y = 0.002; g.add(b); return g; },
+  filzbox(w, h, d, mat) { const g = G(); RB(g, w, h, d, 0.01, mat, 0, 0, 0); const grip = new THREE.Mesh(new THREE.CapsuleGeometry(0.008, 0.04, 4, 12), std({ color: '#3A3A3A', roughness: 0.8 })); grip.rotation.z = Math.PI / 2; grip.position.set(0, h - 0.035, d / 2 + 0.001); grip.scale.z = 0.3; g.add(grip); return g; }
+};
+// Schlüsselhaken (Messing) mit Schlüsselbunden; Haken in p, Schlüssel in fillP
+function hookRow(p, fillP, n, xa, xb, yb, z, down = true) {
+  for (let i = 0; i < n; i++) {
+    const x = xa + (i + 0.5) * (xb - xa) / n;
+    const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.003, 20), M.brass); plate.position.set(x, yb - 0.0015, z); p.add(plate);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 0.035, 12), M.brass); stem.position.set(x, yb - 0.0175, z); p.add(stem);
+    const j = new THREE.Mesh(new THREE.TorusGeometry(0.009, 0.0022, 8, 20, Math.PI), M.brass); j.position.set(x, yb - 0.035, z + 0.009); j.rotation.set(0, Math.PI / 2, Math.PI); p.add(j);
+    if (i % 2 === 0 || i === n - 1) {
+      const k = G(); k.position.set(x, yb - 0.044, z + 0.018); fillP.add(k);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.012, 0.0013, 8, 24), M.steel); ring.position.set(0, -0.011, 0); ring.rotation.y = Math.PI / 2; k.add(ring);
+      const cnt = 1 + (i % 3);
+      for (let q = 0; q < cnt; q++) {
+        const key = G(); key.position.set(0, -0.022, 0); key.rotation.z = (q - (cnt - 1) / 2) * 0.28; k.add(key);
+        const mat = q === 0 ? M.brass : M.steel;
+        const bow = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.003, 20), mat); bow.rotation.x = Math.PI / 2; bow.position.y = -0.011; key.add(bow);
+        B(key, 0.007, 0.05, 0.0025, mat, 0, -0.07, 0); B(key, 0.005, 0.012, 0.0025, mat, 0.005, -0.065, 0);
+      }
+      if (i !== 2) { const tg = B(k, 0.022, 0.032, 0.004, M.keyTag[i % 3], 0.0, -0.075, 0.008); tg.rotation.z = 0.12; }
+    }
+  }
+}
+
+// ------------------------------------------------------------ Varianten-Gerüst
+const VARS = [];
+function newVar(o) { const v = Object.assign({ group: G(), dims: G(), tags: G(), fills: [], slots: [], lights: [], halos: [], niche: [], axis: { x: [], y: [], z: [] }, anim: () => {} }, o); v.group.visible = false; v.dims.visible = false; v.tags.visible = false; scene.add(v.group, v.dims, v.tags); VARS.push(v); return v; }
+function fillGroup(v, parent) { const g = G(); g.visible = false; parent.add(g); v.fills.push(g); return g; }
+
+// Korpus: Seiten, Boden, Deckel, Rückwand (optional mit Ausschnitt für den Wandauslass)
+function carcass(p, { x0 = -W / 2, w = W, y0, h, d, th = 0.02, back = 0.008, cut = null, mat = M.oakV, matH = M.oakH }) {
+  const xi = x0 + th, wi = w - 2 * th, out = [];
+  out.push(B(p, th, h, d, mat, x0 + th / 2, y0, d / 2), B(p, th, h, d, mat, x0 + w - th / 2, y0, d / 2));
+  out.push(B(p, wi, th, d, matH, xi + wi / 2, y0, d / 2), B(p, wi, th, d, matH, xi + wi / 2, y0 + h - th, d / 2));
+  const by0 = y0 + th, by1 = y0 + h - th, bx = xi + wi / 2;
+  if (!cut) out.push(B(p, wi, by1 - by0, back, mat, bx, by0, back / 2));
+  else {
+    const cx0 = cut.x - cut.w / 2, cx1 = cut.x + cut.w / 2, cy0 = cut.y0, cy1 = Math.min(cut.y1, by1);
+    out.push(B(p, cx0 - xi, by1 - by0, back, mat, (xi + cx0) / 2, by0, back / 2));
+    out.push(B(p, xi + wi - cx1, by1 - by0, back, mat, (cx1 + xi + wi) / 2, by0, back / 2));
+    out.push(B(p, cut.w, cy0 - by0, back, mat, cut.x, by0, back / 2));
+    if (by1 - cy1 > 0.001) out.push(B(p, cut.w, by1 - cy1, back, mat, cut.x, cy1, back / 2));
+  }
+  return out;
+}
+// Tür mit Drehpunkt an der linken Kante (Anschlag links)
+function makeDoor(p, w, h, xLeft, y0, zBack, th = CFG.tuer) {
+  const pivot = G(); pivot.position.set(xLeft, 0, zBack); p.add(pivot);
+  const door = G(); door.position.set(w / 2, 0, 0); pivot.add(door);
+  const body = B(door, w, h, th, M.oakV, 0, y0, th / 2);
+  return { pivot, door, body, th };
+}
+// Topfband: Montageplatte an der Korpusseite, Topf in der Tür, Arm
+function hinges(cab, door, xInnerLeft, ys, zFront, doorXLeft) {
+  for (const hy of ys) {
+    B(cab, 0.010, 0.05, 0.036, M.hinge, xInnerLeft + 0.005, hy - 0.025, zFront - 0.03);
+    const xc = xInnerLeft + 0.024 - doorXLeft - 0;   // in Tür-Koordinaten (Tür-Mitte = 0) wird unten korrigiert
+    door.userData.hinge = door.userData.hinge || [];
+    door.userData.hinge.push([xInnerLeft + 0.024, hy]);
+  }
+}
+function doorHingeParts(d, w, xLeftWorld) {
+  for (const [xw, hy] of d.door.userData.hinge || []) {
+    const xc = xw - xLeftWorld - w / 2;
+    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.0175, 0.0175, 0.003, 28), M.hinge); cup.rotation.x = Math.PI / 2; cup.position.set(xc, hy, -0.0015); d.door.add(cup);
+    B(d.door, 0.028, 0.016, 0.014, M.hinge, xc - 0.010, hy - 0.008, -0.009);
+  }
+}
+// Spiegel auf einer Fläche, mit umschaltbarem Rahmen
+const FR = 0.035, FT = 0.012;
+function mirrorSlot(v, p, w, h, x, y0, z, bodies) {
+  const mir = new THREE.Mesh(new THREE.BoxGeometry(1, 1, CFG.spiegel), M.mirror); p.add(mir);
+  const fr = G(); p.add(fr);
+  const strips = [RB(fr, w, FR, FT, 0.003, M.oakH, x, y0 + h - FR, z + FT / 2), RB(fr, w, FR, FT, 0.003, M.oakH, x, y0, z + FT / 2), RB(fr, FR, h - 2 * FR, FT, 0.003, M.oakV, x - w / 2 + FR / 2, y0 + FR, z + FT / 2), RB(fr, FR, h - 2 * FR, FT, 0.003, M.oakV, x + w / 2 - FR / 2, y0 + FR, z + FT / 2)];
+  v.slots.push({ mir, fr, strips, w, h, x, y0, z, bodies });
+}
+function applyFrame(style) {
+  for (const v of VARS) for (const s of v.slots) {
+    const framed = style !== 'ohne';
+    const mw = framed ? s.w - 2 * FR + 0.012 : s.w - 0.002, mh = framed ? s.h - 2 * FR + 0.012 : s.h - 0.002;
+    s.mir.scale.set(mw, mh, 1); s.mir.position.set(s.x, s.y0 + s.h / 2, s.z + CFG.spiegel / 2);
+    s.fr.visible = framed;
+    s.strips.forEach(m => m.material = M.lackS);   // Tür bleibt Wildeiche, nur der Rahmen um den Spiegel ist schwarz
+  }
+}
+
+// ------------------------------------------------------------ Indirektes Licht: Aufbau-Profil 45° mit COB-LED-Band (durchgehend, ohne Lichtpunkte)
+// Profil-Koordinaten: Y = Länge, +X = von der Korpusfläche weg, +Z = zum Raum. Abdeckung strahlt schräg nach außen-hinten auf die Wand.
+const PW = 0.016, PH = 0.010, PD = Math.hypot(PW, PH);
+const PN = V3(PW, 0, -PH).normalize();   // Strahlrichtung im Profil
+function profile(len) {
+  const g = G();
+  B(g, 0.0015, len, PW, M.alu, 0.00075, -len / 2, -PW / 2, { cast: false });          // Grundschenkel auf dem Korpus
+  B(g, PH, len, 0.0015, M.alu, PH / 2, -len / 2, -0.00075, { cast: false });          // vorderer Schenkel
+  B(g, 0.0012, len - 0.004, 0.008, M.cob, 0.0021, -len / 2 + 0.002, -0.006, { cast: false });   // COB-Band auf dem Grundschenkel
+  const dif = new THREE.Mesh(new THREE.PlaneGeometry(PD, len), M.diff);
+  dif.rotation.y = Math.atan2(PN.x, PN.z); dif.position.set(PH / 2, 0, -PW / 2); g.add(dif);   // opale Abdeckung
+  for (const s of [-1, 1]) B(g, PH, 0.003, PW, M.alu, PH / 2, s * len / 2 - (s > 0 ? 0.003 : 0), -PW / 2, { cast: false });   // Endkappen
+  return g;
+}
+// rect: x0,x1,y0,y1 Außenkante Korpus; zP: Vorderkante des Profils
+function addGlow(v, rect, zP, parts = ['l', 'r', 't', 'b']) {
+  const ym = (rect.y0 + rect.y1) / 2, xm = (rect.x0 + rect.x1) / 2, hl = rect.y1 - rect.y0, wl = rect.x1 - rect.x0 + 2 * PH;
+  const spec = { r: [rect.x1, ym, 0, false, hl], l: [rect.x0, ym, 0, true, hl], t: [xm, rect.y1, Math.PI / 2, false, wl], b: [xm, rect.y0, -Math.PI / 2, false, wl] };
+  for (const k of parts) {
+    const [x, y, rz, mirror, len] = spec[k];
+    const g = profile(len); g.position.set(x, y, zP); g.rotation.z = rz; if (mirror) g.scale.x = -1; v.group.add(g);
+    g.updateMatrixWorld(true);
+    const c = V3(PH / 2, 0, -PW / 2).applyMatrix4(g.matrixWorld);
+    const n = PN.clone().applyMatrix3(new THREE.Matrix3().getNormalMatrix(g.matrixWorld)).normalize();
+    const vertical = k === 'l' || k === 'r';
+    const L = new THREE.RectAreaLight('#FFC58A', 0, vertical ? PD : len, vertical ? len : PD);
+    L.position.copy(c).addScaledVector(n, 0.002); L.lookAt(c.clone().add(n)); v.group.add(L); v.lights.push(L);
+  }
+  // weicher Schein an der Wand
+  const HX = 0.6, HY = 0.5, hy0 = Math.max(0, rect.y0 - HY), hy1 = rect.y1 + HY, hw = wl + 2 * HX, hh = hy1 - hy0;
+  const tex = canvasTex(512, Math.round(512 * hh / hw), (g, w, h) => {
+    const s = w / hw, rx = HX * s, rw = (rect.x1 - rect.x0) * s, ry = (hy1 - rect.y1) * s, rh = hl * s, far = 5000;
+    g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+    for (const [blur, a] of [[0.24, 0.5], [0.10, 0.45], [0.04, 0.35]]) { g.shadowColor = `rgba(255,255,255,${a})`; g.shadowBlur = blur * s; g.shadowOffsetX = far; g.fillStyle = '#fff'; g.fillRect(rx - far, ry, rw, rh); }
+    g.shadowColor = 'transparent';
+    const id = g.getImageData(0, 0, w, h), px = id.data; for (let i = 0; i < px.length; i += 4) { const nn = (Math.random() - 0.5) * 3; px[i] += nn; px[i + 1] += nn; px[i + 2] += nn; } g.putImageData(id, 0, 0);
+  }, false);
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(hw, hh), new THREE.MeshBasicMaterial({ color: '#FFB46E', map: tex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, opacity: 0 }));
+  halo.position.set(xm, hy0 + hh / 2, 0.0015); halo.renderOrder = 2; v.group.add(halo); v.halos.push(halo);
+}
+
+// ------------------------------------------------------------ Lichtleiste: Holzleiste vorne rund um den Korpus, LED-Band hinten eingefräst
+// vor dem LED-Band ein kleiner Vorsprung aus Wildeiche, vorne bündig mit dem Korpus. Bei offener Tür sieht man nur Holz, das Licht geht nach hinten auf die Wand.
+const LIP = { aus: 0.025, dick: 0.019, nutB: 0.010, nutT: 0.006 };
+function lichtleiste(v, r, zFront) {
+  const g = v.group, a = LIP.aus, d = LIP.dick, nb = LIP.nutB, nt = LIP.nutT, ri = (a - nb) / 2, zr = zFront - d;
+  const zS = zr + nt + (d - nt) / 2, zR = zr + nt / 2, xm = (r.x0 + r.x1) / 2, W0 = r.x1 - r.x0;
+  const mk = (cx, cy, w, h, vertical) => {   // Diffusor + COB in der Nut, Licht nach hinten
+    B(g, vertical ? 0.008 : w - 0.01, vertical ? h - 0.01 : 0.008, 0.0012, M.cob, cx, cy - (vertical ? h / 2 - 0.005 : 0.004), zr + nt - 0.0006, { cast: false });
+    const dif = new THREE.Mesh(new THREE.PlaneGeometry(vertical ? nb : w, vertical ? h : nb), M.diff); dif.rotation.y = Math.PI; dif.position.set(cx, cy, zr + 0.0015); g.add(dif);
+    const L = new THREE.RectAreaLight('#FFC58A', 0, vertical ? nb : w, vertical ? h : nb); L.position.set(cx, cy, zr - 0.001); L.lookAt(cx, cy, -1); L.userData.k = 2; g.add(L); v.lights.push(L);
+  };
+  const len = (r.y1 - r.y0) + 2 * a;
+  for (const s of [-1, 1]) {   // Seiten (laufen oben und unten über die Ecken)
+    const xi = s > 0 ? r.x1 : r.x0, xc = xi + s * a / 2;
+    B(g, a, len, d - nt, M.oakV, xc, r.y0 - a, zS);
+    B(g, ri, len, nt, M.oakV, xi + s * ri / 2, r.y0 - a, zR); B(g, ri, len, nt, M.oakV, xi + s * (a - ri / 2), r.y0 - a, zR);
+    mk(xc, (r.y0 + r.y1) / 2, nb, len, true);
+  }
+  for (const [y0, cy] of [[r.y1, r.y1 + a / 2], [r.y0 - a, r.y0 - a / 2]]) {   // oben und unten
+    B(g, W0, a, d - nt, M.oakH, xm, y0, zS);
+    B(g, W0, ri, nt, M.oakH, xm, y0, zR); B(g, W0, ri, nt, M.oakH, xm, y0 + a - ri, zR);
+    mk(xm, cy, W0, nb, false);
+  }
+  addGlow(v, { x0: r.x0 - a, x1: r.x1 + a, y0: r.y0 - a, y1: r.y1 + a }, 0, []);
+}
+// Netzteil flach oben auf dem Korpus, Wandauslass knapp darüber (hinter der Tür-Oberkante)
+function addTech(v, { topY, zMid, xTr, toLight }) {
+  const g = v.group, dark = std({ color: '#2B2B2B', roughness: 0.6 });
+  B(g, 0.15, 0.02, 0.04, M.trafo, xTr, topY, zMid);                                     // Netzteil, 2 cm flach
+  B(g, 0.006, 0.014, 0.03, dark, xTr - 0.078, topY + 0.003, zMid, { cast: false });
+  B(g, 0.006, 0.014, 0.03, dark, xTr + 0.078, topY + 0.003, zMid, { cast: false });
+  const oy = CFG.auslassY;
+  RB(g, 0.07, 0.07, 0.008, 0.006, M.plastic, 0, oy - 0.035, 0.004);                  // Abdeckung Wandauslass
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.006, 0.002, 8, 20), std({ color: '#CFCFCB', roughness: 0.5 })); ring.position.set(0, oy - 0.022, 0.009); g.add(ring);
+  tube(g, [[0, oy - 0.022, 0.01], [0, oy - 0.03, 0.02], [0.0, topY + 0.008, zMid - 0.01], [xTr - 0.081, topY + 0.01, zMid]]);   // Zuleitung zum Netzteil
+  if (toLight) tube(g, [[xTr + 0.081, topY + 0.01, zMid], ...toLight], 0.0018, dark);   // 24 V zur Lichtleiste
+}
+
+// ------------------------------------------------------------ Maße und Beschriftungen
+let DV = null, curAxis = 'y';
+const dimMat = new THREE.LineBasicMaterial({ color: '#1E2A36', depthTest: false, transparent: true });
+function label(text, pos, cls = '') { const el = document.createElement('div'); el.className = 'dim ' + cls; const sp = document.createElement('span'); sp.textContent = text; el.appendChild(sp); const o = new CSS2DObject(el); o.position.copy(pos); DV.dims.add(o); DV.axis[curAxis].push(o); return o; }
+function line(pts) { const g = new THREE.BufferGeometry().setFromPoints(pts); const l = new THREE.LineSegments(g, dimMat); l.renderOrder = 10; DV.dims.add(l); DV.axis[curAxis].push(l); }
+function vdim(x, z, a, b, text, cls, off = 0) { curAxis = 'y'; const k = 0.012; line([V3(x, a, z), V3(x, b, z), V3(x - k, a - k, z), V3(x + k, a + k, z), V3(x - k, b - k, z), V3(x + k, b + k, z), V3(x - 0.02, a, z), V3(x + 0.02, a, z), V3(x - 0.02, b, z), V3(x + 0.02, b, z)]); label(text, V3(x + off, (a + b) / 2, z), cls); }
+function hdim(y, z, a, b, text, cls, dy = 0) { curAxis = 'x'; const k = 0.012; line([V3(a, y, z), V3(b, y, z), V3(a - k, y - k, z), V3(a + k, y + k, z), V3(b - k, y - k, z), V3(b + k, y + k, z), V3(a, y - 0.02, z), V3(a, y + 0.02, z), V3(b, y - 0.02, z), V3(b, y + 0.02, z)]); label(text, V3((a + b) / 2, y + dy, z), cls); }
+function zdim(x, y, a, b, text, cls, dy = 0) { curAxis = 'z'; const k = 0.008; line([V3(x, y, a), V3(x, y, b), V3(x, y - k, a - k), V3(x, y + k, a + k), V3(x, y - k, b - k), V3(x, y + k, b + k), V3(x, y - 0.015, a), V3(x, y + 0.015, a), V3(x, y - 0.015, b), V3(x, y + 0.015, b)]); label(text, V3(x, y + dy, (a + b) / 2), cls); }
+function tag(v, text, pos) { const el = document.createElement('div'); el.className = 'dim tag'; const sp = document.createElement('span'); sp.textContent = text; el.appendChild(sp); const o = new CSS2DObject(el); o.position.copy(pos); v.tags.add(o); return o; }
+function chain(v, x, z, segs, off = 0.06) { DV = v; for (const s of segs) vdim(x, z, s[0], s[1], s[2], s[3] || '', off); }
+
+// =============================================================== Dein Entwurf
+{
+  const v = newVar({ key: 'e', name: 'Dein Entwurf', open: 'Tür öffnen' }); const g = v.group;
+  const cab = G(); g.add(cab);
+  carcass(cab, { y0: Y0, h: H, d: D, th: t, back: CFG.rueck });
+  const lt = 0.012, segs = []; let y = Y0 + t;
+  CFG.fach.forEach(([k, h], i) => { segs.push({ k, h, y0: y, i }); if (k === 'L') { B(cab, Wi, lt, Di, M.oakH, 0, y, CFG.rueck + Di / 2); B(cab, Wi, h, lt, M.oakH, 0, y, D - lt / 2); } y += h; });
+  v.segs = segs;
+  const fill = fillGroup(v, cab);
+  hookRow(cab, fill, CFG.haken, -Wi / 2, Wi / 2, segs[CFG.hakenUnterLade].y0, CFG.rueck + Di * 0.55);
+  // Tür
+  const d = makeDoor(g, Wd, Hd, -Wd / 2, Y0 - U, ZD);
+  hinges(cab, d.door, -W / 2 + t, [Y0 + 0.10, Y0 + H / 2, Y0 + H - 0.10], D, -Wd / 2); doorHingeParts(d, Wd, -Wd / 2);
+  mirrorSlot(v, d.door, Wd, Hd, 0, Y0 - U, d.th, [d.body]);
+  v.anim = e => { d.pivot.rotation.y = -e * 105 * Math.PI / 180; };
+  // Inhalt
+  const zB = CFG.rueck, zF = D - lt, zM = (zB + zF) / 2, fy = i => segs[i].y0 + lt;
+  at(fill, IT.knirps('#1F2D4A'), -0.15, fy(0), zB + 0.027); at(fill, IT.knirps('#7A2630'), -0.15, fy(0), zF - 0.027);
+  at(fill, IT.sitz(['#5E6B5A', '#8C8F94', '#3C5A78']), 0.15, fy(0), zM);
+  at(fill, IT.pantoffeln('#B9AFA2'), -0.14, fy(2), zM); at(fill, IT.pantoffeln('#7D8790'), 0.14, fy(2), zM);
+  at(fill, IT.schal('#8A3B3B'), -0.235, fy(4), zM); at(fill, IT.schal('#3E5C4A'), -0.235, fy(4) + 0.066, zM);
+  at(fill, IT.handschuhe(), -0.13, fy(4), zM); at(fill, IT.haube('#C9B79C'), -0.028, fy(4), zM); at(fill, IT.muetze('#2E3B55'), 0.07, fy(4), zM - 0.005);
+  at(fill, IT.tuecher(), 0.157, fy(4), zM); at(fill, IT.taschen(), 0.205, fy(4), zM);
+  at(fill, IT.taschentuecher(), -0.21, fy(6), zF - 0.027); at(fill, IT.taschentuecher(), -0.21, fy(6), zB + 0.027);
+  at(fill, IT.brille('#1C1C1C'), -0.095, fy(6), zM - 0.026); at(fill, IT.brille('#5A3A22'), -0.095, fy(6), zM + 0.026);
+  at(fill, IT.buff('#4F7A8C'), 0.07, fy(6), zM); at(fill, IT.duenneHauben(), 0.19, fy(6), zM);
+  // Lichtleiste vorne rund um den Korpus (Holz), LED-Band hinten eingefräst
+  const rect = { x0: -W / 2, x1: W / 2, y0: Y0, y1: Y0 + H };
+  lichtleiste(v, rect, D);
+  const zr = D - LIP.dick;
+  addTech(v, { topY: Y0 + H, zMid: 0.055, xTr: 0.1, toLight: [[0.23, Y0 + H + 0.008, 0.07], [0.25, Y0 + H + 0.008, zr - 0.004], [0.26, Y0 + H + LIP.aus / 2, zr + 0.002]] });
+  v.rect = rect; v.depth = ZD + CFG.tuer + CFG.spiegel;
+  // Maße
+  DV = v; const zf = ZD + 0.03, xc = Wd / 2 + 0.07, xt = Wd / 2 + 0.36, xo = Wd / 2 + 0.62;
+  for (const s of segs) vdim(xc, zf, s.y0, s.y0 + s.h, (s.k === 'L' ? 'Lade ' : 'Luft ') + cm(s.h), s.k === 'L' ? 'l' : '', 0.06);
+  vdim(xt, zf, 0, Y0, 'Boden → Korpus ' + cm(Y0), 't'); vdim(xt, zf, Y0, Y0 + H, 'Korpus ' + cm(H), 't v');
+  vdim(xo, zf, 0, Y0 - U + Hd, 'Oberkante Tür ' + cm(Y0 - U + Hd) + ' ab Boden', 't v');
+  vdim(-Wd / 2 - 0.55, 0.02, 0, CFG.auslassY, 'Wandauslass ' + cm(CFG.auslassY) + ' (Mitte)', 't v');
+  hdim(Y0 - U + Hd + 0.05, zf, -Wd / 2, Wd / 2, 'Tür ' + cm(Wd)); hdim(Y0 - 0.09, zf, -W / 2, W / 2, 'Korpus ' + cm(W));
+  hdim(Y0 - 0.17, D, -W / 2 - LIP.aus, W / 2 + LIP.aus, 'Lichtleiste außen ' + cm(W + 2 * LIP.aus));
+  vdim(-Wd / 2 - 0.06, zf, Y0 - U, Y0, cm(U) + ' Überstand', '', -0.1); vdim(-Wd / 2 - 0.06, zf, Y0 - U, Y0 - U + Hd, 'Tür ' + cm(Hd), 'v', -0.1);
+  zdim(W / 2 + 0.03, Y0 + H + 0.12, CFG.rueck, D, 'innen ' + cm(Di)); zdim(W / 2 + 0.03, Y0 + H + 0.24, 0, v.depth, 'gesamt mit Tür ' + cm(v.depth));
+  // Teile
+  tag(v, 'Lichtleiste Wildeiche, vorne bündig mit dem Korpus, steht 2,5 cm seitlich vor', V3(W / 2 + LIP.aus, Y0 + H * 0.72, D));
+  tag(v, 'LED-Band (COB) hinten in die Leiste eingefräst, leuchtet zur Wand', V3(W / 2 + LIP.aus / 2, Y0 + 0.05, zr - 0.01));
+  tag(v, 'Netzteil (Trafo), flach, oben auf dem Korpus', V3(0.18, Y0 + H + 0.012, 0.055));
+  tag(v, 'Wandauslass 2,00 m, knapp über dem Korpus', V3(-0.24, CFG.auslassY + 0.09, 0.01));
+  tag(v, '3 Topfbänder (Anschlag links)', V3(-W / 2 + t + 0.01, Y0 + H / 2 - 0.08, D - 0.03));
+  v.info = {
+    p: 'Dein Entwurf (gewählt 26.12.): offene Laden hinter einer Spiegeltür, die ringsum 4 cm übersteht.',
+    facts: [
+      `Korpus ${cm(W)} breit, ${cm(Di)} tief innen, ${cm(H)} hoch, Unterkante ${cm(Y0)} · gesamt mit Tür ca. ${cm(v.depth)} tief`,
+      `Tür ${cm(Wd)} × ${cm(Hd)}, ringsum ${cm(U)} Überstand, Anschlag links (3 Topfbänder). Spiegel vollflächig oder mit schwarzem Rahmen (Umschalter), Tür hinten und an den Kanten Wildeiche`,
+      `Laden von unten: ${CFG.fach.map(f => (f[0] === 'L' ? 'Lade ' : 'Luft ') + cm(f[1])).join(' · ')}`,
+      `Licht: Lichtleiste aus Wildeiche rund um die Vorderkante des Korpus (${cm(LIP.dick)} dick, steht ${cm(LIP.aus)} seitlich vor, vorne bündig mit dem Korpus). Hinten ist eine Nut ${Math.round(LIP.nutB * 1000)} × ${Math.round(LIP.nutT * 1000)} mm eingefräst, darin ein COB-LED-Band mit Abdeckung – durchgehendes Lichtband, leuchtet nach hinten auf die Wand. Bei offener Tür sieht man nur Holz; bei geschlossener Tür ist die Leiste hinter dem Türüberstand`,
+      `Strom: Wandauslass auf ${cm(CFG.auslassY)} cm (Mitte), knapp über dem Korpus und hinter der Tür-Oberkante (${cm(Y0 - U + Hd)}). Netzteil 2 cm flach oben auf dem Korpus, frei belüftet`,
+      `Befüllt: unten Knirpse, Sitzunterlagen · Gästepantoffeln · Handschuhe, Tücher, Schals, Hauben, Mützen, Taschen · 9 cm: Taschentücher, Sonnenbrillen, Buff, dünne Hauben · Schlüssel an den Haken · oberste Lade noch frei`,
+      `Stauraum in den Laden ca. ${Math.round(Wi * (Di - lt) * (0.15 * 4 + 0.09 - 5 * lt) * 1000)} Liter`,
+      `Annahmen: Bretter ${Math.round(t * 1000)} mm, Rückwand ${Math.round(CFG.rueck * 1000)} mm, Tür ${Math.round(CFG.tuer * 1000)} + Spiegel ${Math.round(CFG.spiegel * 1000)} mm`
+    ],
+    warn: 'Wandauslass: im Elektroplan noch 1,90 m – neu 2,00 m (knapp über dem Korpus). Mit Elektriker abstimmen.'
+  };
+}
+
+// ------------------------------------------------------------ Grundlicht
+const hemi = new THREE.HemisphereLight('#FFFFFF', '#D8CFC2', 0.9); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#FFFFFF', 1.6); sun.position.set(1.6, 3.2, 2.6); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -1.4, right: 1.4, top: 2.6, bottom: -0.2, near: 0.5, far: 8 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.01; scene.add(sun);
+
+// ------------------------------------------------------------ Bedienung
+const state = { v: 0, door: 0, doorT: 0, light: 0, lightT: 0, fill: false, dims: false, tags: false, frame: 'ohne' };
+const $ = id => document.getElementById(id);
+const btnDoor = $('b-door'), btnLight = $('b-light'), btnDims = $('b-dims'), btnFill = $('b-fill'), btnTags = $('b-tags');
+const cur = () => VARS[state.v];
+function setDoorText() { btnDoor.textContent = state.doorT ? 'Schließen' : cur().open; btnDoor.setAttribute('aria-pressed', !!state.doorT); }
+btnDoor.onclick = () => { state.doorT = state.doorT ? 0 : 1; setDoorText(); };
+btnLight.onclick = () => { state.lightT = state.lightT ? 0 : 1; btnLight.setAttribute('aria-pressed', !!state.lightT); };
+function refresh() {
+  VARS.forEach((v, i) => {
+    const on = i === state.v;
+    v.group.visible = on; v.dims.visible = on && state.dims; v.tags.visible = on && state.tags;
+    v.fills.forEach(f => f.visible = on && state.fill);
+    v.dims.children.forEach(o => { if (o.isCSS2DObject) o.visible = on && state.dims; });
+    v.tags.children.forEach(o => o.visible = on && state.tags);
+  });
+  btnDims.setAttribute('aria-pressed', state.dims); btnFill.setAttribute('aria-pressed', state.fill); btnTags.setAttribute('aria-pressed', state.tags);
+  const v = cur();
+  $('info-h').textContent = v.name;
+  $('info-p').textContent = v.info.p;
+  $('facts').innerHTML = v.info.facts.map(f => `<li>${f}</li>`).join('');
+  $('warn').textContent = v.info.warn;
+  setDoorText();
+}
+btnDims.onclick = () => { state.dims = !state.dims; refresh(); };
+btnTags.onclick = () => { state.tags = !state.tags; refresh(); };
+btnFill.onclick = () => { state.fill = !state.fill; if (state.fill && !state.doorT) { state.doorT = 1; } refresh(); };
+document.querySelectorAll('[data-frame]').forEach(b => b.onclick = () => { state.frame = b.dataset.frame; document.querySelectorAll('[data-frame]').forEach(x => x.setAttribute('aria-pressed', x === b)); applyFrame(state.frame); });
+
+const VIEWS = {
+  front: { dir: V3(0, 0.05, 1), tgt: V3(0.16, 1.1, 0.1) },
+  oblique: { dir: V3(0.8, 0.22, 1), tgt: V3(0.12, 1.1, 0.1) },
+  side: { dir: V3(1, 0.12, 0.3), tgt: V3(0.1, 1.12, 0.12) },
+  inside: { dir: V3(0.22, 1.05, 1), tgt: V3(0, 0.95, 0.06), nh: 1.4, nw: 0.95 },
+  led: { dir: V3(0.16, -0.12, -0.055), tgt: V3(0.31, 0.19, 0.105), nh: 0.113, nw: 0.1 },
+  top: { dir: V3(0.45, 0.7, 1), tgt: V3(0.02, 1.97, 0.06), nh: 0.4, nw: 0.8 }
+};
+let camAnim = null;
+function goView(k, instant) {
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === k));
+  const v = VIEWS[k], fov = camera.fov * Math.PI / 180, needH = v.nh || 2.55, needW = v.nw || 2.0;
+  const dist = Math.max(needH / 2 / Math.tan(fov / 2), needW / 2 / (Math.tan(fov / 2) * camera.aspect)) * 1.05;
+  const pos = v.tgt.clone().add(v.dir.clone().normalize().multiplyScalar(dist));
+  if (instant) { camera.position.copy(pos); controls.target.copy(v.tgt); controls.update(); return; }
+  camAnim = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: v.tgt.clone(), s: performance.now() };
+}
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => goView(b.dataset.view));
+
+// ------------------------------------------------------------ Größe, Schleife
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h); labelR.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize);
+applyFrame('ohne'); refresh(); resize(); goView('oblique', true);
+if (innerWidth > 700) $('info').open = true;
+const ease = x => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const cobOff = new THREE.Color('#E8C873'), cobOn = new THREE.Color('#FFF1DA'), bgDay = new THREE.Color('#F4F3F0'), bgNight = new THREE.Color('#2A2724');
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  state.door += Math.sign(state.doorT - state.door) * Math.min(Math.abs(state.doorT - state.door), dt * 1.6);
+  const e = ease(state.door); VARS.forEach(v => v.anim(e));
+  state.light += Math.sign(state.lightT - state.light) * Math.min(Math.abs(state.lightT - state.light), dt * 2.5);
+  const L = state.light;
+  VARS.forEach(v => { v.lights.forEach(l => l.intensity = L * 28 * (l.userData.k || 1)); v.halos.forEach(h => h.material.opacity = L * 0.42); v.niche.forEach(l => l.intensity = L * 18); });
+  M.diff.emissiveIntensity = L * 2.4; M.cob.color.copy(cobOff).lerp(cobOn, L);
+  hemi.intensity = 0.9 - 0.75 * L; sun.intensity = 1.6 - 1.5 * L; scene.environmentIntensity = 1 - 0.8 * L;
+  renderer.setClearColor(bgDay.clone().lerp(bgNight, L));
+  if (camAnim) { const k = Math.min(1, (now - camAnim.s) / 700), ek = ease(k); camera.position.lerpVectors(camAnim.p0, camAnim.p1, ek); controls.target.lerpVectors(camAnim.t0, camAnim.t1, ek); if (k >= 1) camAnim = null; }
+  if (state.dims) { const v = cur(), dd = camera.position.clone().sub(controls.target).normalize(); const vis = { x: Math.abs(dd.z) > 0.35, y: true, z: Math.abs(dd.x) > 0.35 }; for (const a in v.axis) for (const o of v.axis[a]) o.visible = vis[a]; }
+  controls.update(); renderer.render(scene, camera); labelR.render(scene, camera);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+window.__spiegel = { CFG, H, Hi, Wd, Hd, state, VARS, camera, controls };
+</script>
+</body>
+</html>
