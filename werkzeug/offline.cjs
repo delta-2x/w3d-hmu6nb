@@ -26,7 +26,12 @@ const CSS = `<style id="m3d-css">
 .m3d-back:hover { border-color: #8A949E; }
 .m3d-back svg { width: 16px; height: 16px; }
 .head .m3d-back { margin-bottom: 10px; }
-@media (max-width: 760px) { .head .m3d-back { display: none; } }
+.m3d-off { display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; color: #2E7D4F; font: 500 13px 'IBM Plex Sans', system-ui, sans-serif; white-space: nowrap; vertical-align: middle; }
+.m3d-off svg { width: 18px; height: 18px; }
+header .m3d-off { margin-left: 0; }
+@media (max-width: 760px) { .head .m3d-back, .head .m3d-off { display: none; } }
+/* Schränke: Kopfzeile mit Abstand unter der iPad-Statusleiste, wie das Seitenfeld der Wohnung */
+body > header:not(#topbar) { padding-top: calc(14px + env(safe-area-inset-top, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 </style>`;
 const BACK = '<a class="m3d-back" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Alle Modelle</a>';
 
@@ -58,6 +63,7 @@ function umbauen(m) {
     rep('<meta charset="utf-8">', '<meta charset="utf-8">\n' + kopf.join('\n'));
   }
   h = h.replace(/<meta name="apple-mobile-web-app-title" content="[^"]*">/, '<meta name="apple-mobile-web-app-title" content="3D-Modelle">');
+  h = h.replace(/<style id="m3d-css">[\s\S]*?<\/style>/, () => CSS);   // Stil immer auf dem neuesten Stand
   // 5) Zurück zur Auswahl
   if (!h.includes('class="m3d-back"')) {
     if (m.id === 'wohnung') {
@@ -70,8 +76,8 @@ function umbauen(m) {
   // 6) Namen aus Kommentaren (öffentliche Seite); „IKEA ALEX“ bleibt
   h = h.replace(/Quelle: Alex, Gespräch [\d-]+/g, 'Quelle: Vorgabe').replace(/\(Alex,? [\d.]+\):?/g, '').replace(/\bAlex( [\d.]+)?,?:? ?/g, '');
   fs.writeFileSync(P(m.datei), h);
-  // Stand: gleich bleibender Inhalt behält seinen Stand
-  const hash = sha(h);
+  // Stand: gleich bleibender Inhalt behält seinen Stand (eigene Zusätze wie Stil und Zurück-Knopf zählen nicht)
+  const hash = sha(h.replace(/<style id="m3d-css">[\s\S]*?<\/style>/, '').split(BACK).join(''));
   const vorher = alt.modelle && alt.modelle[m.id];
   let stand;
   if (vorher && vorher.hash === hash) stand = vorher.stand;
@@ -116,6 +122,19 @@ const APP = `// Offline-Speicher anmelden und aktuell halten. Neue Fassung → S
     if (!vr() && document.visibilityState === 'visible') return neu();
     document.addEventListener('visibilitychange', function f() { if (document.visibilityState === 'visible' && !vr()) { document.removeEventListener('visibilitychange', f); neu(); } });
   });
+  // Häkchen „Offline“ neben dem Zurück-Knopf, sobald alle Dateien dieses Modells gespeichert sind
+  var BRAUCHT = ${JSON.stringify(Object.fromEntries(mods.map(m => [m.datei, m.braucht])))};
+  var datei = location.pathname.split('/').pop(), liste = BRAUCHT[datei];
+  if (!liste || !window.caches) return;
+  var ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m4.8 8.2 2.2 2.2 4.2-4.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  async function alle() { for (var i = 0; i < liste.length; i++) { if (!(await caches.match(new URL(liste[i], location.href).href, { ignoreSearch: true }))) return false; } return true; }
+  var versuche = 0;
+  async function zeigen() {
+    if (await alle()) {
+      document.querySelectorAll('.m3d-back').forEach(function (a) { if (a.nextElementSibling && a.nextElementSibling.classList.contains('m3d-off')) return; var s = document.createElement('span'); s.className = 'm3d-off'; s.title = 'Offline verfügbar'; s.innerHTML = ICON + 'Offline'; a.after(s); });
+    } else if (++versuche < 60) setTimeout(zeigen, 2000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', zeigen); else zeigen();
 })();
 `;
 fs.writeFileSync(P('app.js'), APP);
@@ -200,10 +219,10 @@ ${mods.map(m => `    <li><a class="karte" href="${m.datei}" data-id="${m.id}">
     for (var i = 0; i < M.length; i++) {
       var m = M[i], ok = await gespeichert(m);
       if (ok && neuer[m.id]) setze(m, 'laden', 'Stand ' + datum(m.stand) + ' · Neue Fassung wird geladen');
-      else if (ok) setze(m, 'ok', 'Stand ' + datum(m.stand));
+      else if (ok) setze(m, 'ok', 'Offline verfügbar · Stand ' + datum(m.stand));
       else { alle = false; setze(m, online ? 'laden' : 'nein', online ? 'Wird gespeichert' : 'Nicht offline verfügbar'); }
     }
-    lead.textContent = alle ? 'Alle Modelle sind offline verfügbar.' : online ? 'Die Modelle werden für offline gespeichert.' : 'Nicht alle Modelle offline verfügbar. Einmal mit Internet öffnen.';
+    lead.textContent = alle ? '' : online ? 'Die Modelle werden für offline gespeichert.' : 'Nicht alle Modelle offline verfügbar. Einmal mit Internet öffnen.';
     return alle && !Object.keys(neuer).length;
   }
   async function vergleichen() {   // gibt es online schon eine neuere Fassung?

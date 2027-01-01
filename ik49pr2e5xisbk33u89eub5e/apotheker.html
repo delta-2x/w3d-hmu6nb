@@ -15,7 +15,12 @@
 .m3d-back:hover { border-color: #8A949E; }
 .m3d-back svg { width: 16px; height: 16px; }
 .head .m3d-back { margin-bottom: 10px; }
-@media (max-width: 760px) { .head .m3d-back { display: none; } }
+.m3d-off { display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; color: #2E7D4F; font: 500 13px 'IBM Plex Sans', system-ui, sans-serif; white-space: nowrap; vertical-align: middle; }
+.m3d-off svg { width: 18px; height: 18px; }
+header .m3d-off { margin-left: 0; }
+@media (max-width: 760px) { .head .m3d-back, .head .m3d-off { display: none; } }
+/* Schränke: Kopfzeile mit Abstand unter der iPad-Statusleiste, wie das Seitenfeld der Wohnung */
+body > header:not(#topbar) { padding-top: calc(14px + env(safe-area-inset-top, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 </style>
 <script src="app.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

@@ -78,10 +78,10 @@ a.karte:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
     for (var i = 0; i < M.length; i++) {
       var m = M[i], ok = await gespeichert(m);
       if (ok && neuer[m.id]) setze(m, 'laden', 'Stand ' + datum(m.stand) + ' · Neue Fassung wird geladen');
-      else if (ok) setze(m, 'ok', 'Stand ' + datum(m.stand));
+      else if (ok) setze(m, 'ok', 'Offline verfügbar · Stand ' + datum(m.stand));
       else { alle = false; setze(m, online ? 'laden' : 'nein', online ? 'Wird gespeichert' : 'Nicht offline verfügbar'); }
     }
-    lead.textContent = alle ? 'Alle Modelle sind offline verfügbar.' : online ? 'Die Modelle werden für offline gespeichert.' : 'Nicht alle Modelle offline verfügbar. Einmal mit Internet öffnen.';
+    lead.textContent = alle ? '' : online ? 'Die Modelle werden für offline gespeichert.' : 'Nicht alle Modelle offline verfügbar. Einmal mit Internet öffnen.';
     return alle && !Object.keys(neuer).length;
   }
   async function vergleichen() {   // gibt es online schon eine neuere Fassung?
