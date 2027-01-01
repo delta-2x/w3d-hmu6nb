@@ -155,7 +155,6 @@ html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--in
 main { max-width: 720px; margin: 0 auto; padding: max(40px, calc(env(safe-area-inset-top) + 28px)) max(20px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
 h1 { font-size: 26px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 6px; }
 .lead { margin: 0 0 28px; color: var(--mut); }
-#netz { display: inline-block; margin-left: 8px; font-size: 13px; font-weight: 500; color: var(--warn); }
 ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 a.karte { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 18px; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: inherit; text-decoration: none; min-height: 96px; }
 a.karte:hover { border-color: #8A949E; }
@@ -174,12 +173,12 @@ a.karte:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 </head>
 <body>
 <main>
-  <h1>3D-Modelle<span id="netz" hidden>offline</span></h1>
-  <p class="lead">Modell antippen zum Öffnen. Ist ein Modell einmal gespeichert, funktioniert es auch ohne Internet.</p>
+  <h1>3D-Modelle</h1>
+  <p class="lead" id="lead">&nbsp;</p>
   <ul>
 ${mods.map(m => `    <li><a class="karte" href="${m.datei}" data-id="${m.id}">
       <span class="bild"><svg viewBox="0 0 48 48" aria-hidden="true">${BILD[m.bild]}</svg></span>
-      <span><p class="titel">${m.titel}</p><p class="text">${m.text}</p><span class="status" data-status>Wird geprüft …</span></span>
+      <span><p class="titel">${m.titel}</p><p class="text">${m.text}</p><span class="status" data-status>&nbsp;</span></span>
       <svg class="pfeil" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg>
     </a></li>`).join('\n')}
   </ul>
@@ -195,15 +194,16 @@ ${mods.map(m => `    <li><a class="karte" href="${m.datei}" data-id="${m.id}">
   async function gespeichert(m) { for (var i = 0; i < m.braucht.length; i++) { if (!(await caches.match(new URL(m.braucht[i], location.href).href, { ignoreSearch: true }))) return false; } return true; }
   var fertig = false;
   async function pruefen() {
-    var online = navigator.onLine; document.getElementById('netz').hidden = online;
-    if (!('serviceWorker' in navigator) || !window.caches) { M.forEach(function (m) { setze(m, 'nein', 'Offline-Speicher wird von diesem Browser nicht unterstützt'); }); return true; }
+    var online = navigator.onLine, lead = document.getElementById('lead');
+    if (!('serviceWorker' in navigator) || !window.caches) { lead.textContent = 'Offline nicht möglich in diesem Browser.'; M.forEach(function (m) { setze(m, 'nein', 'Stand ' + datum(m.stand)); }); return true; }
     var alle = true;
     for (var i = 0; i < M.length; i++) {
       var m = M[i], ok = await gespeichert(m);
-      if (ok && neuer[m.id]) setze(m, 'laden', 'Offline verfügbar, Stand ' + datum(m.stand) + ' · neue Fassung wird geladen …');
-      else if (ok) setze(m, 'ok', 'Offline verfügbar · Stand ' + datum(m.stand));
-      else { alle = false; setze(m, online ? 'laden' : 'nein', online ? 'Wird für offline gespeichert …' : 'Noch nicht gespeichert, einmal mit Internet öffnen'); }
+      if (ok && neuer[m.id]) setze(m, 'laden', 'Stand ' + datum(m.stand) + ' · Neue Fassung wird geladen');
+      else if (ok) setze(m, 'ok', 'Stand ' + datum(m.stand));
+      else { alle = false; setze(m, online ? 'laden' : 'nein', online ? 'Wird gespeichert' : 'Nicht offline verfügbar'); }
     }
+    lead.textContent = alle ? 'Alle Modelle sind offline verfügbar.' : online ? 'Die Modelle werden für offline gespeichert.' : 'Nicht alle Modelle offline verfügbar. Einmal mit Internet öffnen.';
     return alle && !Object.keys(neuer).length;
   }
   async function vergleichen() {   // gibt es online schon eine neuere Fassung?
