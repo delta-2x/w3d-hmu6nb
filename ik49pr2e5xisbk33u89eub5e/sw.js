@@ -1,5 +1,5 @@
 // Offline-Speicher für die 3D-Modelle. Neue Fassung = neuer Name → alles wird neu gespeichert.
-const CACHE = 'm3d-b57b0fefc7d33e34';
+const CACHE = 'm3d-87ffa1533a93f946';
 const DATEIEN = ["./","index.html","app.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","wohnung.html","lib/three.module.js","lib/addons/controls/OrbitControls.js","lib/addons/environments/RoomEnvironment.js","lib/addons/lights/RectAreaLightUniformsLib.js","lib/addons/geometries/RoundedBoxGeometry.js","lib/addons/effects/StereoEffect.js","lib/addons/lights/RectAreaLightTexturesLib.js","fonts/fonts.css","app.js","fonts/IBMPlexMono-400.woff2","fonts/IBMPlexMono-500.woff2","fonts/IBMPlexSans-400.woff2","apotheker.html","lib/addons/renderers/CSS2DRenderer.js","spiegel.html"];
 const BASIS = new URL('./', self.location).pathname;
 self.addEventListener('install', e => {
